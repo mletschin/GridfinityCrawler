@@ -1,6 +1,6 @@
 # X3 organic boulder core
 
-**Status: checked digitally, not printed yet, awaiting approval before merging.** X1 and X2 files are unchanged.
+**Status: checked digitally, look approved by Mike and merged Dec 28, 2026, not printed yet.** X1 and X2 files are unchanged.
 
 ![X1, X2 and X3 at the same scale and angle](x3-preview/X1_X2_X3_comparison.png)
 
