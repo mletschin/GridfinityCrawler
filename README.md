@@ -8,6 +8,10 @@ A modular 1/30 scale RC crawler course for the Axial SCX30. Every tile drops ont
 
 Read [the shared design rules](docs/DESIGN_RULES.md) before revising terrain or interface geometry. New [scenic filler prototypes](addons/fillers/) are optional compatible add-ons, pending physical fit tests.
 
+## V9 attachment prototypes (review only)
+
+[Review kit, printable STLs, and actual mesh preview](v9/README.md). V8 remains the current complete course; V9 explores removable accent rocks and a universal M4 carrier. Hold bulk printing and final filament until fit and review.
+
 ## What is here
 
 | Folder | Contents |

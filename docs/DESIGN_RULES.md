@@ -76,6 +76,10 @@ Fill the unused cells around lock posts, irregular layouts, raised platforms, ro
 - Additional reusable small Gridfinity receiving surfaces may be recessed into future elevated modules. Any installed filler must not narrow the traveled lane, interfere with bridge/tunnel clearance or struts, create a fall hazard, or obstruct the lid.
 - Initial prototypes under `addons/fillers/`: low shale 1×1, rock outcrop 1×1, layered shale 1×2, broken rock 2×2. They use V7 foot geometry and original procedural surfaces. Computer-checked only; physical seating and fit untested.
 
+### V9 accessory interface trials (GF-09, proposed)
+
+See [V9 review kit](../v9/README.md) for standardized removable 1×1 and 2×2 receiving pockets, 4×8 mm paired scenery pins, and the reusable M4 carrier under the existing frame. Primary Fossil trails, gradient Alpine Forest accent inserts, black mechanical components. Keep driving transitions visually consistent and preserve V8 until the new attachments are reviewed and physically tested.
+
 ## 7. Cart and tabletop layouts (GF-06)
 
 - Cart concept: U.S. GENERAL 30-inch four-drawer tech cart with the photographed Gridfinity installation estimated ~16×9 in places. A 16×8 eight-tile arrangement is 672×336 mm nominal; not yet confirmed to fit around two rear lock posts. A compact 16×7 option (4×4 front, 4×3 rear) is a fallback to develop if measurements require it. Do not assume the V8 back row fits this compressed layout as-is.
