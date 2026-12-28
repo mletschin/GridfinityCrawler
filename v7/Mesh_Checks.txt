@@ -1,0 +1,33 @@
+V7_A1_Switchback_Rock_Climb_S52_E94.stl: nonmanifold=0; components=1; signed volume=2268446.0 mm3
+  S near-edge center surface 52.01 mm (target 52, error 0.01)
+  E near-edge center surface 94.00 mm (target 94, error 0.00)
+V7_A2_Removable_Rock_Roof.stl: nonmanifold=0; components=1; signed volume=406144.1 mm3
+  W near-edge center surface 14.08 mm (target 14, error 0.08)
+  E near-edge center surface 4.00 mm (target 4, error 0.00)
+V7_A2_Roof_Post_70mm_Print4.stl: nonmanifold=0; components=1; signed volume=38101.3 mm3
+V7_A2_Tunnel_Floor_SE10.stl: nonmanifold=0; components=1; signed volume=317084.6 mm3
+  S near-edge center surface 10.00 mm (target 10, error 0.00)
+  E near-edge center surface 10.02 mm (target 10, error 0.02)
+V7_A3_Bridge_Ravine_WS10.stl: nonmanifold=0; components=1; signed volume=317719.0 mm3
+  W near-edge center surface 10.02 mm (target 10, error 0.02)
+  S near-edge center surface 10.00 mm (target 10, error 0.00)
+V7_A3_Rigid_Slat_Bridge_210p5mm.stl: nonmanifold=0; components=1; signed volume=218013.8 mm3
+V7_A4_Ledge_Descent_W94_S52.stl: nonmanifold=0; components=1; signed volume=2179375.5 mm3
+  W near-edge center surface 84.00 mm (target 84, error 0.00)
+  S near-edge center surface 52.00 mm (target 52, error 0.00)
+V7_B1_OffCamber_Climb_E10_N52.stl: nonmanifold=0; components=1; signed volume=1138400.5 mm3
+  E near-edge center surface 10.00 mm (target 10, error 0.00)
+  N near-edge center surface 52.00 mm (target 52, error 0.00)
+V7_B2_Articulation_Rock_Junction_EWN10.stl: nonmanifold=0; components=1; signed volume=462103.6 mm3
+  E near-edge center surface 10.19 mm (target 10, error 0.19)
+  W near-edge center surface 9.97 mm (target 10, error 0.03)
+  N near-edge center surface 10.12 mm (target 10, error 0.12)
+V7_B3_Deep_Rut_Junction_EWN10.stl: nonmanifold=0; components=1; signed volume=536785.4 mm3
+  E near-edge center surface 10.19 mm (target 10, error 0.19)
+  W near-edge center surface 9.97 mm (target 10, error 0.03)
+  N near-edge center surface 10.12 mm (target 10, error 0.12)
+V7_B3_Optional_Teeter_Base_4x4.stl: nonmanifold=0; components=1; signed volume=237318.6 mm3
+V7_B4_Staggered_Descent_N52_W10.stl: nonmanifold=0; components=1; signed volume=999538.3 mm3
+  N near-edge center surface 52.00 mm (target 52, error 0.00)
+  W near-edge center surface 10.00 mm (target 10, error 0.00)
+V7_Optional_Teeter_Deck_Top_Down.stl: nonmanifold=0; components=1; signed volume=72487.3 mm3

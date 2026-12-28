@@ -1,0 +1,92 @@
+MID-ATLANTIC TRAIL | V7 TECHNICAL CRAWLER PROTOTYPE
+==================================================
+Eight 4x4 tiles, 42mm pitch (672 x 336 mm nominal area).
+Original V5/V6 Gridfinity foot shape retained; no scaling.
+The 16x8 cart fit, locking post locations, gas-strut envelope, closed lid
+height and actual JLU clearance are NOT VERIFIED. Measure before batch
+printing. No racing electronics. Not a validated rental product.
+
+FIRST PRINT: V7_B2_Articulation_Rock_Junction_EWN10.stl.
+It is a lower-level, reversible, three-port test tile. Test multiple
+lines, tire traction, axle travel, bumpers/diffs and approach transitions.
+Then print B1 to test a 42mm corner ascent and off-camber driving.
+The other parts are built but should not be batch-printed until testing.
+Suggested slicer start: existing tuned PETG HF profile, 0.20-0.24mm layer,
+3 walls, 4-5 top/bottom layers, 8-12% gyroid infill. Increase bridge,
+roof, posts and support regions to 4-5 walls and adequate infill after
+load testing. Models are solid-envelope STLs; slicer infill reduces
+weight. No intentional hollow cavity. Actual print durations unmeasured.
+Print the supplied orientation, except teeter deck prints top-down.
+Inspect slicer previews and use support as locally required.
+
+LAYOUT (front = drawer side; +Y = rear; +X = right)
+Each named part placed without rotation except optional teeter module.
+
+REAR | A1: switchback | A2: roof crossing | A3: ravine / span | A4: ledge descent
+FRONT| B1: off-camber | B2: articulation  | B3: deep rut      | B4: stepped descent
+
+Use 1 each of 8 named floor/terrain STLs, 1 removable roof,
+4 copies of the roof post, and either the included rigid bridge OR the
+original BYOC narrow mesh from your previously supplied zip. The optional
+teeter base and top-down deck replace B3 (rotate the base 90 degrees so the
+long deck runs east-west; this disables the low shortcut at B3).
+
+HIGH LOOP, reversible:
+B2 W10 -> B1 E10/N52 -> A1 S52/E94 -> A2 ROOF W94/E94
+-> bridge over A3 -> A4 W94/S52 -> B4 N52/W10 -> B3 E10/W10 -> B2.
+LOW CROSSOVER, reversible:
+B2 N10 -> A2 FLOOR S10/E10 -> A3 FLOOR W10/S10 -> B3 N10.
+The main loop has four separate 42mm elevation changes. Lower turn
+geometry, wheelbase clearance and actual steering radius untested.
+Note A2 and A3 floor surfaces are deliberately less rugged to preserve
+underpass clearance. Lower crossover is optional if roof clearance fails.
+The side branches are only routes when adjoining modules are installed;
+provide barriers at unused edges and keep vehicle within cart.
+
+ROOF AND BRIDGE (PROVISIONAL, NOT LOAD VALIDATED)
+A2 floor four mounting holes at x/y = 16 or 151.5mm. Each post is 70mm
+high with 4.7mm through-hole. Post bottoms sit at z10; roof underside
+is z80; nominal upper running height z94. Install on secure backing using
+M4 threaded rods, suitable washers/nuts; use independently supported
+fasteners through grid base, not magnets alone or unsupported cart sheet.
+Check that the fasteners do not protrude into a driving route.
+Actual gross under-roof clearance is 70mm from flat road z10, less on
+raised bumps (and less below protruding hardware). Measure the tallest
+part of your Jeep with rack before printing any upper components.
+The supported span uses six fastening points. Rigid bridge is 210.5 x
+104.5mm; three bolt holes each end, hole pitch transverse 40mm, lengthwise
+192.5mm. Both seats are z84 and deck is 10mm nominal high.
+At roof end use M4 through bolts + washers and nuts. At descent end there
+are nominal 5.1mm x 10mm effective blind pilots for M4 heat-set inserts
+(test against your exact insert manufacturer's specs; drill/ream as needed).
+No fasteners are included. The included rigid bridge is the start/test
+option for verifying the route.
+Optional mesh: reuse your supplied original Pcub3D BYOC Mesh Net System
+obj_10 Small Mesh Net For Ramps STL, approximately 221.96 x 104.5 x
+11.5mm. Original 3 holes per end 40mm pitch, between end hole axes
+~203.96mm; installed distance 192.5mm permits some sag if the mesh flexes.
+Use suitable low head M4 fasteners with washers wider than the original
+10.2mm holes or retained bushings. Mesh surface may be ~1.5mm above
+the rigid bridge's nominal surface. Fit, sag, pull forces and strength
+untested; don't force tension or use unsecured tiles. Original third-party
+mesh not redistributed. Check copyright/license before commercial use.
+A3 return route underneath bridge may be too low where the loaded mesh
+sags. Test at floor height before cart installation. Add fall-side guards,
+secure roof, landing and grid to a sound base. Remove upper components
+for transport and before closing lid. Don't use with children unattended.
+
+OPTIONAL TEETER
+V7 base uses the previous V6 deck geometry, supplied in this pack.
+Print deck top-down; flip to install with smooth 4mm pivot rod (approx
+130mm plus shaft collars). Retain both rod ends; check free movement.
+Pivot axis Z29; landing step depends on physical travel stops. Check
+pinch points, limits, load, edge guards; optional teeter interrupts
+the B3 north branch. Do not use unattached or leave unsupervised.
+
+VALIDATION
+Mesh_Checks.txt verifies all 13 exported STL files independently as
+one closed manifold component with positive signed volume, and checks
+centerline near-edge heights for the main routes. Does not establish
+physical driveability, actual mesh load capacity, printability, cart fit
+or child safety. Actual geometry render is included. Source scripts
+included for parameter tuning; source needs Blender 4.3 or comparable.
