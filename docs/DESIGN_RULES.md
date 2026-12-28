@@ -43,6 +43,17 @@ All below are absolute nominal driving-surface Z measured from the bottom of a t
 - Teeter has a captured shaft, end retainers and travel stops. Before event use verify pinch protection, load capacity, vehicle fall protection, stable cart with wheels locked, supervision and safe operation. Remove tall parts before transport/lid closure.
 - Outside entry/exit ramps and side-shelf or cart-to-cart connectors are future modules. Use a positively secured landing and supported span, never an unsupported gap or unlocked movable cart.
 
+### Modular structural anchoring (GF-03A)
+
+**Design direction agreed December 28, 2026; hardware geometry is still a prototype requirement.** A tabletop board may permanently fasten the Gridfinity frames, but must not dedicate a position to the tunnel, bridge or future elevated obstacle. The V8 board-specific T-nut holes are a legacy fixed-position option, not the default for the modular course.
+
+- Separate frame-to-carrier fasteners (the existing four countersunk wood screws per 4×4) from obstacle-to-frame structural fasteners (proposed reusable M4 machine threads).
+- Develop a reinforced anchor-ready 4×4 frame or captive-nut subplate with positive metal-thread retention and an adequate load path to the carrier. Keep its top mating surface at the same height and its grid pitch at 42 mm; inactive anchor points must not obstruct existing terrain feet. A 4.65 mm open frame is not, by itself, a sufficient threaded structural mount. Do not simply heat-set inserts into the existing thin rails.
+- Prefer a repeatable anchor pattern for every 4×4 structural position, with removable bolts and no obstacle-specific drilling through the board. A detachable, mechanically secured subplate is acceptable. Aim eventually for smaller grid increments, but do not claim arbitrary single-cell movement before designing and testing the interface. Standard flat tiles continue to drop in by gravity.
+- V7/V8 A2 currently has four M4 clearance axes at (16,16), (151.5,16), (16,151.5), (151.5,151.5) mm from its mesh corner. They are not the cell centers. A V8-compatible adapter must align to those actual axes, or a later revised floor/post assembly must explicitly use the new anchor standard. Do not silently change the geometry of existing parts.
+- Anchors must resist sliding, uplift, rotation and bridge tension, not just downward vehicle weight. For a cart without plywood, provide equivalent mechanical attachment to a stiff carrier or captured rail; magnets alone are not enough. Test repeated insertion, fit, screw-head clearance, roof/bridge assembly and lateral/vertical loading before committing to production.
+- First print one existing Base_4x4_Screw and test B2/V5 seating. Hold off on all remaining base frames and structural rod hardware until the new anchor architecture and actual Jeep roof clearance are checked. A standardized spacer/backing layer, if required, must be included when checking cart and lid clearance.
+
 ## 5. Visual language (GF-04)
 
 - East Coast / Mid-Atlantic Appalachian shale, rock ledges and forest trails. Think a miniature technical off-road park: irregular tabular sedimentary slabs, fractured edges, angled and staggered faces, gravel, natural ruts, rock shelves and occasional logs. Avoid identical repeating rocks, regular pyramids, geometric cubes, smooth landscaped racing lanes and decorative features that block a declared route.

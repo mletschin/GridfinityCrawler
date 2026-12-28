@@ -54,17 +54,17 @@ Do not mix these three with the V7 versions. Measure the truck with its roof rac
 The frames screw to one board, so they need no connectors between them. The tiles sit in the frames by their own weight.
 
 1. Cut 1/2 in plywood to 30 x 24 in.
-2. Print 12 of `Base_4x4_Screw.stl`. It has four countersunk holes that keep the screw heads below the tiles.
+2. Print **one** `Base_4x4_Screw.stl` first to test fit; the planned full board uses 12 frames, pending the structural anchor prototype. It has four countersunk holes that keep the screw heads below the tiles.
 3. Lay out the frames with a `Trail_2x2` tile seated across each joint to line them up, then screw them down.
-4. Set the A2 floor tile in place and drill the four rod holes through it. Remove it, then open the holes to fit the T-nuts.
+4. **Hold before drilling tunnel holes or printing all 12 frames.** For the modular build, develop reusable structural anchor points integrated with reinforced Gridfinity frames or a detachable anchor subplate. See [GF-03A](docs/DESIGN_RULES.md#modular-structural-anchoring-gf-03a). The four T-nuts shown in the diagram are the legacy fixed-position installation, not the intended modular solution.
 
 ### Hardware
 
 | Item | Quantity | Use |
 |---|---|---|
 | #4 x 1/2 in flat head wood screw | 48 | Frames to board |
-| M4 threaded rod, about 125 mm | 4 | Tunnel roof, through the posts to the board |
-| M4 T-nut | 4 | Under the board |
+| M4 threaded rod, about 125 mm | 4 | Tunnel roof; length and reusable anchor interface TBD |
+| M4 T-nut | 4 | Legacy fixed-position option only; hold purchase for modular version |
 | M4 nut and washer | 4 | Top of each rod |
 | M4 x 20 button head screw, washer and nut | 3 | Bridge to roof |
 | M4 x 16 button head screw and washer | 3 | Bridge to A4 |
