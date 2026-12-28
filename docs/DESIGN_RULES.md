@@ -54,6 +54,14 @@ All below are absolute nominal driving-surface Z measured from the bottom of a t
 - Anchors must resist sliding, uplift, rotation and bridge tension, not just downward vehicle weight. For a cart without plywood, provide equivalent mechanical attachment to a stiff carrier or captured rail; magnets alone are not enough. Test repeated insertion, fit, screw-head clearance, roof/bridge assembly and lateral/vertical loading before committing to production.
 - First print one existing Base_4x4_Screw and test B2/V5 seating. Hold off on all remaining base frames and structural rod hardware until the new anchor architecture and actual Jeep roof clearance are checked. A standardized spacer/backing layer, if required, must be included when checking cart and lid clearance.
 
+
+### Multi-vehicle design envelope (GF-10, proposed)
+
+- Design for a range of micro crawlers and interchangeable bodies, not only the stock Jeep JLU. Use the Jeep as a physical test vehicle, not as the maximum design envelope.
+- Preliminary design targets, pending measurements and Mike's approval: vehicle length up to 175 mm, overall width up to 85 mm, height including body accessories up to 90 mm, wheelbase 80–115 mm and tire diameter 30–45 mm. This is a target envelope, not a claim that every 1:24 or 1:30 crawler will fit.
+- Aim for 110 mm clear width at straight trail ports and through tunnels, with 100 mm minimum free tunnel height above the traveled surface; verify swept clearance through transitions, turns and articulation. Wider or longer vehicles may need larger multi-cell turning areas. Preserve existing tested interfaces until replacement modules are validated.
+- Do not silently increase H109: a taller tunnel must be designed as a coordinated set with matching upper approaches, bridge seats and exits. Use physical clearance and fit tests before locking dimensions. The X1 low-level anchor/core coupons can be tested independently of tunnel height.
+
 ## 5. Visual language (GF-04)
 
 - East Coast / Mid-Atlantic Appalachian shale, rock ledges and forest trails. Think a miniature technical off-road park: irregular tabular sedimentary slabs, fractured edges, angled and staggered faces, gravel, natural ruts, rock shelves and occasional logs. Avoid identical repeating rocks, regular pyramids, geometric cubes, smooth landscaped racing lanes and decorative features that block a declared route.
