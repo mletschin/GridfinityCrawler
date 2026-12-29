@@ -153,3 +153,5 @@ Mike turned down the rigid bridge. This proposal replaces the table above. Still
 The way down from the canyon now depends on the side tray, so V7_B4 is a swap-in. The teeter edge measured 7.6 mm where V7_B3 is 10.3, a small step. `python source/check_main_tray_canyon.py` checks this layout.
 
 Later the same day: the [log pile](../../../../experiments/log-pile/README.md) takes the log jam's spot in the table above, because scattered logs may crawl the same as rocks. The log jam is a swap-in, and a 1x2 big log fills open squares.
+
+**Correction, Dec 29, 2:14 PM (Mike):** the teeter can't sit in a corner, it has to be driven in one side and out the other. It swaps places with V7_B3. Front row is now X3 rock junction, log pile, teeter turned a quarter so it runs left to right, V7_B3 in the right corner. The only straight-through spot in this layout is the third one in front. The right side is now out and back across the teeter, not a loop, because the V5 climb's east side is closed.
