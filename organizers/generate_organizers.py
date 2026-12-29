@@ -117,6 +117,17 @@ def car_kit(wheels=False):
     sides = M.cube((W + 2, 66, 20)).translate((-e - 1, -83, 18))     # lower rim beside the wide part of the head
     return m - union([pocket, label, sides] + packs + aa)
 
+def stack_base(nx, ny, top=4.0):
+    """Drawer base for printing in a stack. The rib tops are cut flat (1.5 mm wide) and the undersides start at that same width and
+    widen at 45 degrees, so each base is carried by the one below and only touches it along narrow lines."""
+    g = base(nx, ny); full = rrect(nx * P, ny * P, 4); crest = g.slice(top - .01); n = 12
+    cone = union([(crest.offset(.2 * i, m3.JoinType.Miter, 4) ^ full).extrude(.2 if i < n else 9).translate((0, 0, .2 * i)) for i in range(n + 1)])
+    return (g ^ cone) - M.cube((999, 999, 9), True).translate((0, 0, top + 4.5))
+
+def base_stack(sizes, gap=.2):
+    """Bases on top of each other with one empty 0.2 mm layer between. Smaller ones go on top, lined up with the grid below."""
+    n0 = sizes[0][0]; return [stack_base(*q).translate(((q[0] - n0) * P / 2, 0, i * (4. + gap))) for i, q in enumerate(sizes)]
+
 PARTS = {'Truck_Stand_2x5_SCX30': (truck_stand, 2, 5), 'Body_Tray_2x5_SCX30': (body_tray, 2, 5),
          'Body_Wheel_Tray_2x5_SCX30': (body_wheel_tray, 2, 5), 'Controller_Cradle_3x5_SLT2': (controller_cradle, 3, 5),
          'Power_Box_3x3_LiPo_AA_USB': (power_box, 3, 3),
@@ -148,3 +159,18 @@ if __name__ == '__main__':
             c = m.slice(20).to_polygons(); b2 = sorted(tuple(np.round(np.ptp(q, 0), 1)) for q in c); print('  openings:', {k: b2.count(k) for k in set(b2)}, '; about', round((m.volume() * .35 + m.surface_area() * .5) / 1000 * 1.27), 'g at 10% infill (rough)')
         save(m, str(HERE / (n + '.stl')))
     for nx, ny in ((4, 4), (3, 4)): save(base(nx, ny), str(HERE / f'Drawer_Base_{nx}x{ny}.stl'))     # thin open frames
+    for name, sizes in (('Drawer_Base_Stack_One_7x8_Drawer', [(4, 4), (4, 4), (3, 4), (3, 4)]), ('Drawer_Base_Stack_4x4_Four', [(4, 4)] * 4)):
+        q = base_stack(sizes); H = len(sizes) * 4.2 - .2; m = union(q + [M.cylinder(H, 6, 6, 64).translate((21, 21, 0))])     # loose post in one opening: slicers refuse fully empty layers
+        feet = union([foot(False).translate((x, y, 0)) for x, y in cells(4, 4)])
+        assert len(m.decompose()) == len(sizes) + 1 and (q[0] ^ feet).volume() < .01, name
+        prev, bad = None, []
+        for z in np.arange(.1, m.bounding_box()[5], .2):
+            c = m.slice(z)
+            assert c.area() > 50
+            if c.area() < 200: continue                                              # gap layer, only the post
+            if prev is not None:
+                a = (c - prev.offset(.25, m3.JoinType.Round)).area()
+                if a > .5: bad.append((round(z, 1), round(a, 1)))
+            prev = c
+        print(name, 'pieces', len(sizes), 'height', round(m.bounding_box()[5], 1), 'mm,', round(m.volume() * 1.24 / 1000), 'g PLA, touching area per joint', round(q[0].slice(3.99).area()), 'mm2, unsupported layers', bad)
+        save(m, str(HERE / (name + '.stl')))
