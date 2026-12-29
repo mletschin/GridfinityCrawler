@@ -26,6 +26,7 @@ A part can be approved for looks and still be untested for driving.
 | `.../X1_Base_4x4_Anchor_M3`, `X1_Window_Tile_4x4_NESW10`, `X1_Core_2x2_Ledges`, `X1_A2_Tunnel_Floor_Lift_Out` | Computer checked | |
 | `v7/` other parts, `v8/`, `addons/`, `base/` | Computer checked | V8 upper level H109 is still provisional. Tunnel is on hold, see conflict 3 in the [handoff](cart-expansion/2026-12-29/claude/HANDOFF.md) |
 | `v9/` | Computer checked | Review kit. Attachment standard not agreed |
+| `experiments/mine-entrance/` frame, doors, side shaft | Computer checked | Scenery for the mountain's lower lane. Does not depend on cart size |
 | [Mountain, cliff trail, tray connection](cart-expansion/2026-12-29/claude/MOUNTAIN_CONCEPT.md) | **Proposed** | Placeholder sizes, picture only |
 
 ## Gear and storage parts
