@@ -1,6 +1,6 @@
 # Drawer organizers
 
-**Status: checked digitally, not printed, waiting for Mike's review.** Hollow Gridfinity parts for storing the SCX30 and spare bodies in a drawer. Original designs.
+**Status: car kit, body wheel tray and one stack of drawer bases are printing Dec 29. Fit not tested. The rest is checked digitally only.** Drawer height in the new cart is unknown, so see [the handoff](../docs/cart-expansion/2026-12-29/claude/HANDOFF.md) before printing more. Hollow Gridfinity parts for storing the SCX30 and spare bodies in a drawer. Original designs.
 
 | File | Size | What it does |
 |---|---|---|

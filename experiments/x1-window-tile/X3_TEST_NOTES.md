@@ -1,5 +1,7 @@
 # X3 organic boulder core
 
+> **Update, Dec 29:** the core has since been printed. Look approved, screw hole looks open in photos, drive test not reported. The text below was written before the print.
+
 **Status: checked digitally, look approved by Mike and merged Dec 28, 2026, not printed yet.** X1 and X2 files are unchanged.
 
 ![X1, X2 and X3 at the same scale and angle](x3-preview/X1_X2_X3_comparison.png)
