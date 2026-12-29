@@ -33,8 +33,10 @@ A part can be approved for looks and still be untested for driving.
 
 | Part | State | What we know |
 |---|---|---|
-| `organizers/Car_Kit_3x5_SLT2` | Printing Dec 29, due about 11:45 AM ET | Fit unknown. Shape taken from photos |
-| `organizers/Body_Wheel_Tray_2x5_SCX30` | Same plate | Fit unknown |
+| `organizers/Car_Kit_3x5_SLT2` | **Physically tested, does not fit** | Printed Dec 29. The controller head sits up on the rims: 123 mm inside, about 128 needed. Replaced by the 4x5 |
+| `organizers/Car_Kit_4x5_SLT2` | Computer checked | Wait for the cabinet compartment size before printing |
+| `organizers/Body_Wheel_Tray_2x5_SCX30` | **Physically tested, being replaced** | Printed Dec 29. Holds the Jeep body, a cell longer than needed, and the wheel rack blocks the buggy body |
+| `organizers/Body_Tray_2x4_SCX30`, `Wheel_Cup_1x1_SCX30`, `Truck_Stand_2x4_SCX30` | Computer checked | Round 2 replacements |
 | `organizers/Drawer_Base_Stack_One_7x8_Drawer` | **Physically tested** for separating | Printed Dec 29 on the A1 Mini, about 2.5 h, 66 g. Mike: it worked for the 4x4 and 4x3. Fit in the cart drawer not tested |
 | `organizers/Truck_Stand_2x5_SCX30`, single drawer bases | Computer checked | |
 | `organizers/Controller_Cradle...`, both `Power_Box...`, `Car_Kit_Wheels...`, `Body_Tray...` | Legacy | Replaced by the car kit and body wheel tray |

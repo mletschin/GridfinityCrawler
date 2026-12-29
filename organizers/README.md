@@ -1,6 +1,21 @@
 # Drawer organizers
 
-**Status: car kit, body wheel tray and one stack of drawer bases are printing Dec 29. Fit not tested. The rest is checked digitally only.** Drawer height in the new cart is unknown, so see [the handoff](../docs/cart-expansion/2026-12-29/claude/HANDOFF.md) before printing more. Hollow Gridfinity parts for storing the SCX30 and spare bodies in a drawer. Original designs.
+## Round 2, after the first fit test (Dec 29)
+
+![Round 2 parts](round-2-preview.png)
+
+Mike printed the 3 x 5 car kit and the 2 x 5 body wheel tray. The controller did not sit down in the kit (it was 123 mm wide inside, the controller is about 128), the body tray was a whole cell longer than needed, and the wheel rack blocked the buggy body. **Print these instead. Computer checked only.** Made by `generate_organizers_v2.py`; the first round is unchanged.
+
+| File | Size | What changed |
+|---|---|---|
+| `Car_Kit_4x5_SLT2` | 167.5 x 209.5 x 24 mm | One cell wider, about 4 mm clear all round the traced controller. Adds a small tool bin. P1S only |
+| `Body_Tray_2x4_SCX30` | 83.5 x 167.5 x 14 mm | One cell shorter. Only a 30 x 20 mm block in the middle, so narrow cabs fit |
+| `Wheel_Cup_1x1_SCX30` | 41.5 x 41.5 x 46 mm | Four spare wheels stacked flat, tyres up to 38 mm, one cup per body |
+| `Truck_Stand_2x4_SCX30` | 83.5 x 167.5 x 12 mm | One cell shorter, so a 7 x 8 area takes two kits and two stands or trays exactly |
+
+## Round 1
+
+**Status: the 3 x 5 car kit and the body wheel tray are printed and need the round 2 replacements above. The drawer base stack prints and separates well.** Drawer height in the new cart is unknown, so see [the handoff](../docs/cart-expansion/2026-12-29/claude/HANDOFF.md) before printing more. Hollow Gridfinity parts for storing the SCX30 and spare bodies in a drawer. Original designs.
 
 | File | Size | What it does |
 |---|---|---|
