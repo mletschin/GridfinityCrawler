@@ -24,11 +24,12 @@ Answers the request in [the cart brief](../README.md). I read the brief, all fiv
 | Jeep JLU | 152 x 70 x 70 | Axial's listing. Mike's roof rack is not measured |
 | Wheelbase | 99 | Photo with ruler, agrees with published bodies |
 | Tires | 32 to 33 | Photos. Not measured |
-| Defender on the truck | About 75 tall now, 80 at the target height | Photo plus file. **Roll cage height not measured** |
+| Defender on the truck | About 75 tall now, 80 at the target height | Photo plus file |
+| **Defender with roll cage** | **About 90 tall now, 95 at the target height** | Tape in Mike's Dec 29 photo, agrees with scaling off the wheelbase. Good to about 3 mm |
 | Spektrum SLT2, lying flat, wheel up | 170 x 137 x 92 | Photos, and a pocket model for the plan outline |
 | SCX30 battery | 42 x 15 x 9 | Photo with ruler |
 | USB charger | 108 x 28 x 15 | Photo estimate |
-| Truck on its stand | Jeep 72, Defender 84 without cage | Calculated |
+| Truck on its stand | Jeep 72, Defender 84 without cage, about 100 with it | Calculated |
 
 Wheel note: arches on the Defender take tires up to about 40 mm. If Mike goes larger, I suggested soft rubber at 36 to 37 mm rather than printed TPU, for grip.
 
@@ -46,9 +47,9 @@ These are observations, not dimensions.
 
 | # | The brief or rules say | What I have | My recommendation |
 |---|---|---|---|
-| 1 | Cars and controllers go in the wide drawers | The car kit needs about 100 mm of height, a truck on its stand 72 to 84 | **They may not fit any drawer.** Plan on the cabinet shelves for both, and use drawers for bodies laid low, tools, logs and tiles. Print no second kit until drawer height is measured |
+| 1 | Cars and controllers go in the wide drawers | The car kit needs about 100 mm of height, a truck on its stand 72 to 100 | **They may not fit any drawer.** Plan on the cabinet shelves for both, and use drawers for bodies laid low, tools, logs and tiles. Print no second kit until drawer height is measured |
 | 2 | Log trail wraps around the mountain | At 30 to 35° of steering, a U-turn without reversing takes about 380 to 440 mm of depth. The cabinet looks nearer 280 | Out along the back, back along the front, with an open basin at the far end where one back-up is part of the fun |
-| 3 | H109 with a tunnel, and also 100 mm of tunnel height (GF-10) | V8 clears about 77. The Defender alone is 75 to 80 | Both cannot hold. Leave the V8 tunnel unbuilt, put the tunnel in the mountain with 100 mm or more, and keep H109 as a bridge height only |
+| 3 | H109 with a tunnel, and also 100 mm of tunnel height (GF-10) | V8 clears about 77. The Defender with its cage is 90 now and 95 once raised | Both cannot hold. Leave the V8 tunnel unbuilt, put the tunnel in the mountain with **110 mm** clear (95 plus 10 of margin, rounded up), and keep H109 as a bridge height only |
 | 4 | V9 subplate, raised pockets and pins | X1 uses nut pockets in the frame and open cells. Its fit is proven, its screw strength is not | Adopt X1 once the pull test passes. If it fails, go back to V9's subplate. **Needs ChatGPT's answer and Mike's yes** |
 | 5 | 12 screw-down frames on a 30 x 24 in board | That was the tabletop plan | One removable stiff panel per tray, frames screwed to the panel, panel clamped in the tray. Same frames, no holes in the cart. Panel size waits for the tape measure |
 | 6 | Black PETG for development; rock notes also suggest PETG | Mike does not want black terrain | Black only for frames and hidden parts. Test rock in grey or Fossil Rock |
@@ -100,7 +101,7 @@ The brief's checklist is good. These matter most, in this order:
 5. Height inside each drawer, and inside each cabinet compartment
 6. Main tray floor to closed lid
 7. How the cabinet is bolted on, and whether it flexes when pressed down at the far end
-8. Defender with the roll cage on: table to highest point
+8. Defender with the roll cage on: widest point (height is done, about 90)
 
 ## Questions for ChatGPT
 

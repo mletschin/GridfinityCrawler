@@ -44,4 +44,4 @@ A part can be approved for looks and still be untested for driving.
 The Defender 110 body and the magnetic mounts are other people's designs under licenses that do not allow sharing, including changed versions. **Never commit them or anything made from them.** Only facts belong here.
 
 - Printed: Defender body, its outside roll cage, three magnetic mounts, and a buggy body that press fits.
-- **Physically tested Dec 29:** Defender body sits on the SCX30 and the arches line up. It sits low, about 15 mm from table to sill (scaled from a photo), with 1 to 2 mm over the rear tires. Target is about 20 mm. Height still to be fixed with magnets.
+- **Physically tested Dec 29:** Defender body sits on the SCX30 and the arches line up. It sits low, about 15 mm from table to sill (scaled from a photo), with 1 to 2 mm over the rear tires. Target is about 20 mm. Height still to be fixed with magnets. The roll cage fits over it, about 90 mm from table to top.

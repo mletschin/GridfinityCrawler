@@ -46,7 +46,7 @@ All geometry only. No grip, suspension or weight.
 - X3 rock style: weathered boulders at the foot, layered shale higher up. The picture shows only the mass, not the finish.
 - About four base pieces of 4x4 cells or smaller, and a **summit that lifts off** for storage, printing and reaching a stuck truck.
 - Hollow shell with ribs. Weight stays low.
-- 100 mm or more of clear height in the lower lane, so the Defender fits. The cage height still has to be checked.
+- **110 mm** of clear height in the lower lane. The Defender with its cage is about 90 mm tall now and 95 once the body is raised. The picture was drawn with 100.
 - Summit swaps later: rock crown, fire tower, waterfall chute.
 
 ## Joining the two trays

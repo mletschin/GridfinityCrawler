@@ -15,8 +15,8 @@ Read in this order:
 Facts that may differ from what you have:
 - The X3 core is printed and its look is approved. It has not been reported as driven. X1 fit is proven and its mounting is frozen.
 - I do not want black terrain. Black PETG is for frames, organizers and hidden parts.
-- Car kits and trucks on stands need 72 to 100 mm of height, so they may not fit the cart drawers.
-- The Defender body fits the truck and stands about 75 to 80 mm tall without its roll cage. V8's tunnel clears about 77 mm.
+- Car kits and trucks on stands need 72 to 100 mm of height or more, so they may not fit the cart drawers.
+- The Defender body fits the truck and is about 90 mm tall with its roll cage, heading for 95 once the body is raised. V8's tunnel clears about 77 mm, so new tunnels should aim for 110 mm clear. GF-10's 90 mm vehicle height and 100 mm tunnel targets need updating.
 - The Defender and magnetic mount files must never go in this public repo, including modified versions.
 
 Please do this:
