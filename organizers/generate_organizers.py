@@ -52,8 +52,20 @@ def controller_cradle():
     slat = [M.cube((T, H, 6)).translate((x - T / 2, -H / 2, .5)) for x in (-P, 0, P)] + [M.cube((W, T, 6)).translate((-W / 2, y - T / 2, .5)) for y in np.arange(-2, 3) * P]
     return tray(3, 5, 12.) + ((wall + (union(slat) ^ room.extrude(10))) ^ inside(3, 5))
 
+def power_box():
+    """Open bin for the USB charger and its cable, 15 upright slots for the SCX30 packs (42 x 15 x 9 mm) and 16 for AA cells (four sets for an SLT2).
+    Solid base, meant to be sliced with 10 percent infill."""
+    W, H, F, Z = 3 * P - .5, 3 * P - .5, 5.6, 32.; iw = W - 2 * T; x0, y1 = -iw / 2, iw / 2
+    body = union([foot(False).translate((x, y, 0)) for x, y in cells(3, 3)]) + rrect(W, H, 3.75).extrude(Z - 4.73).translate((0, 0, 4.73))
+    hole = lambda x, y, w, d, r=.8: rrect(w, d, r).extrude(Z).translate((x + w / 2, y + d / 2, F))
+    aw = 15.5; bw = (iw - 4 * (aw + T)) / 3 - T; deep = 4 * (aw + T); bh = deep / 5 - T
+    holes = [hole(x0 + i * (bw + T), y1 - (j + 1) * bh - j * T, bw, bh) for i in range(3) for j in range(5)]
+    holes += [hole(x0 + 3 * (bw + T) + i * (aw + T), y1 - (j + 1) * aw - j * T, aw, aw) for i in range(4) for j in range(4)]
+    room = rrect(iw, iw, 3.75 - T).extrude(Z).translate((0, 0, F)); return body - (union(holes) ^ room) - (hole(x0, -iw / 2, iw, iw - deep) ^ room)
+
 PARTS = {'Truck_Stand_2x5_SCX30': (truck_stand, 2, 5), 'Body_Tray_2x5_SCX30': (body_tray, 2, 5),
-         'Controller_Cradle_3x5_SLT2': (controller_cradle, 3, 5)}
+         'Controller_Cradle_3x5_SLT2': (controller_cradle, 3, 5),
+         'Power_Box_3x3_LiPo_AA_USB': (power_box, 3, 3)}
 
 if __name__ == '__main__':
     for n, (f, nx, ny) in PARTS.items():
@@ -75,4 +87,6 @@ if __name__ == '__main__':
             print(f'  {D} mm tyres: bottom {zc - r:.1f} mm, sinks {REST - (zc - r):.1f} below the bars, overlap {(ty ^ m).volume():.3f}, clear of the hub ribs')
             sill = zc - r + 20; body = M.cube((74, 164.4, 50)).translate((-37, -82.2, sill)); print(f'     Defender sill at {sill:.1f}, wall top 12, overlap {(body ^ m).volume():.3f}, total height about {zc - r + 82:.0f}')
         if 'Controller' in n: assert b[5] > 19.9 and m.slice(15).num_contour() == 2, 'wall missing or broken'
+        if 'Power' in n:
+            c = m.slice(20).to_polygons(); b2 = sorted(tuple(np.round(np.ptp(q, 0), 1)) for q in c); print('  openings:', {k: b2.count(k) for k in set(b2)}, '; about', round((m.volume() * .35 + m.surface_area() * .5) / 1000 * 1.27), 'g at 10% infill (rough)')
         save(m, str(HERE / (n + '.stl')))
