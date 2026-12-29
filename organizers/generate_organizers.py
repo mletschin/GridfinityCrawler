@@ -147,3 +147,4 @@ if __name__ == '__main__':
         if 'Power' in n:
             c = m.slice(20).to_polygons(); b2 = sorted(tuple(np.round(np.ptp(q, 0), 1)) for q in c); print('  openings:', {k: b2.count(k) for k in set(b2)}, '; about', round((m.volume() * .35 + m.surface_area() * .5) / 1000 * 1.27), 'g at 10% infill (rough)')
         save(m, str(HERE / (n + '.stl')))
+    for nx, ny in ((4, 4), (3, 4)): save(base(nx, ny), str(HERE / f'Drawer_Base_{nx}x{ny}.stl'))     # thin open frames
