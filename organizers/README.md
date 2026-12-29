@@ -10,5 +10,8 @@
 | `Power_Box_3x3_LiPo_AA_USB` | 125.5 x 125.5 x 32 mm, roughly 120 g at 10% infill | 15 upright slots for SCX30 2S 160 mAh packs (42 x 15 x 9 mm), 16 AA cells, and an open bin for the USB charger and its cable. Solid base: slice with 10% infill |
 | `Power_Box_3x3_6LiPo_12AA_3USB` | 125.5 x 125.5 x 28 mm, roughly 140 g at 10% infill | **Use this one for three cars.** 6 pack slots (16 x 10 mm), 12 round AA holes (15 mm), 3 dummy USB-A sockets that hold the chargers upright, and a cable trough. A charger standing in it is about 113 mm tall plus the cable bend |
 | `Car_Kit_3x5_SLT2` | 125.5 x 209.5 x 24 mm, roughly 150 g at 5 to 8% infill | **One per car.** SLT2 lying flat, USB charger and cable, 2 packs, 4 AA, and a 110 x 13 mm recess (0.6 mm deep) for a name label. Needs about 100 mm (4 in) of drawer height. Replaces the controller cradle and power box when each car has its own kit |
+| `Car_Kit_Wheels_3x5_SLT2` | same outside size and weight | **Use this one.** The car kit with a 38 mm well for a stack of four spare wheels (tyres up to about 37 mm); the charger stands on its long edge to make room |
 
 Fits the standard 42 mm frames, no magnets. Print flat, no supports, PETG or PLA, 0.2 mm layers, 3 walls. Rebuild and check: `python generate_organizers.py`.
+
+A 7 x 8 drawer takes two car kits (3 x 5), two truck stands (2 x 5) and leaves 2 x 3 free: stack kit, kit, stand along the 8 side with their 5 cells across, then a stand in the remaining 2 x 8 column.

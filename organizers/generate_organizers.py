@@ -86,18 +86,24 @@ SLT2_ROOM = [
     (14.6, 94), (61.9, 82.4), (63.9, 81.4), (65, 79.9), (65.4, 78), (63.6, 68), (55, 56.2), (54, 54.3), (48.4, 24.4), (39.6, 0.7), (36.4, -19.4),
     (37.4, -24), (38.6, -26.5), (39.7, -27.8), (42.3, -29.1), (50, -30.2), (61.3, -41.3), (64.9, -58.2), (64.4, -59.6), (59.2, -66), (57.6, -67),
     (-10.3, -85.2), (-51.4, -86.2), (-52.8, -85.7), (-53.8, -84.7)]
-def car_kit():
+def car_kit(wheels=False):
     """Everything for one car: SLT2 lying flat, USB charger with its cable, 2 packs, 4 AA, and a 110 x 13 mm recess for a name label.
+    wheels=True stands the charger on its long edge and adds a 38 mm well for a stack of four spare wheels.
     Solid, meant for the lowest infill that prints well (5 to 8 percent)."""
     W, H, F, Z = 3 * P - .5, 5 * P - .5, 5.6, 24.; e, h = W / 2, H / 2
     m = union([foot(False).translate((x, y, 0)) for x, y in cells(3, 5)]) + rrect(W, H, 3.75).extrude(Z - 4.73).translate((0, 0, 4.73))
     ro = lambda x0, y0, x1, y1: rrect(x1 - x0, y1 - y0, 2.5).translate(((x0 + x1) / 2, (y0 + y1) / 2))
     room = m3.CrossSection([SLT2_ROOM if m3.CrossSection([SLT2_ROOM]).area() > 0 else SLT2_ROOM[::-1]]); inner = rrect(W - 2 * T, H - 2 * T, 3.75 - T)
-    bins = ro(-e + T, -16, -31.5, h - T) + ro(-e + T, 77.5, -2, h - T) + ro(-40, -16, 0, 17)
+    if wheels:
+        bins = ro(-e + T, -16, -43.5, h - T) + ro(-50, -16, 0, 15)
+        packs = [flare(16, 10, .6, F, Z, 1).translate((x, 58.2, 0)) for x in (-33.5, -14.5)]; axs, ays = (-33.5, -15.5), (25, 42.7)
+    else:
+        bins = ro(-e + T, -16, -31.5, h - T) + ro(-e + T, 77.5, -2, h - T) + ro(-40, -16, 0, 17)
+        packs = [flare(10, 16, .6, F, Z, 1).translate((x, 65.5, 0)) for x in (-24.5, -11.5)]; axs, ays = (-21, -3.5), (28, 45.8)
     bins = (bins - room.offset(T, m3.JoinType.Round)).offset(-1, m3.JoinType.Round).offset(1, m3.JoinType.Round)
+    if wheels: bins = bins + m3.CrossSection.circle(19, 128).translate((-25.6, 84.4))
     pocket = ((room ^ inner) + (bins ^ inner)).extrude(40).translate((0, 0, F))
-    packs = [flare(10, 16, .6, F, Z, 1).translate((x, 65.5, 0)) for x in (-24.5, -11.5)]
-    aa = [(M.cylinder(40, 7.5, 7.5, 96) + M.cylinder(1.01, 7.5, 8.5, 96).translate((0, 0, Z - F - 1))).translate((x, y, F)) for x in (-21, -3.5) for y in (28, 45.8)]
+    aa = [(M.cylinder(40, 7.5, 7.5, 96) + M.cylinder(1.01, 7.5, 8.5, 96).translate((0, 0, Z - F - 1))).translate((x, y, F)) for x in axs for y in ays]
     label = rrect(110, 13, 1).extrude(5).translate((0, -h + 8.7, Z - .6))
     sides = M.cube((W + 2, 66, 20)).translate((-e - 1, -83, 18))     # lower rim beside the wide part of the head
     return m - union([pocket, label, sides] + packs + aa)
@@ -106,7 +112,8 @@ PARTS = {'Truck_Stand_2x5_SCX30': (truck_stand, 2, 5), 'Body_Tray_2x5_SCX30': (b
          'Controller_Cradle_3x5_SLT2': (controller_cradle, 3, 5),
          'Power_Box_3x3_LiPo_AA_USB': (power_box, 3, 3),
          'Power_Box_3x3_6LiPo_12AA_3USB': (power_box_three_cars, 3, 3),
-         'Car_Kit_3x5_SLT2': (car_kit, 3, 5)}
+         'Car_Kit_3x5_SLT2': (car_kit, 3, 5),
+         'Car_Kit_Wheels_3x5_SLT2': (lambda: car_kit(True), 3, 5)}
 
 if __name__ == '__main__':
     for n, (f, nx, ny) in PARTS.items():
