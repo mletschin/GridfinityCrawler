@@ -20,3 +20,5 @@ One rule for every piece, measured from the bottom of the feet:
 - Alpine Forest repeats about every 120 g, so ground shades differ from tile to tile.
 - Keep every filament in one print the same plastic (all PLA).
 - Logs in wood filament are the third color. Loose moss or brush pieces can add green higher up.
+- **Fossil Rock may not be one even gray.** Overture's product picture shows it shifting between brown, cream and gray. Tiles may not match exactly, and layers will not line up between pieces. Judge it on the first test tile. If it varies too much, fall back to one of Overture's solid Rock PLA grays (not Slate Gray, which is bluish).
+- Under the terrain: black PLA+ (Mike is buying a 4-pack of refills). Do not use PETG there, it does not bond well to PLA.
