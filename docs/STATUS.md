@@ -54,3 +54,11 @@ The Defender 110 body and the magnetic mounts are other people's designs under l
 
 - Printed: Defender body, its outside roll cage, three magnetic mounts, and a buggy body that press fits.
 - **Physically tested Dec 29:** Defender body sits on the SCX30 and the arches line up. It sits low, about 15 mm from table to sill (scaled from a photo), with 1 to 2 mm over the rear tires. Target is about 20 mm. Height still to be fixed with magnets. The roll cage fits over it, about 90 mm from table to top.
+
+## Rock tiles and printed teeter, Dec 29 (afternoon)
+
+| Part | State | Notes |
+|---|---|---|
+| `experiments/rock-tiles/STLs/Off_Camber_Turn_4x4_WN10` | Computer checked | Corner with a 19 degree side slope |
+| `experiments/rock-tiles/STLs/Rock_Steps_4x4_ES10_W52` | Computer checked | Uneven ledges, 10 to 52 mm, meets the canyon rim |
+| `experiments/printed-teeter/STLs/Teeter_Ground_4x4_WE10`, `Teeter_Deck_Print_Top_Down` | Computer checked | No rod. Replaces the V7 teeter in the layout; V7 files kept |

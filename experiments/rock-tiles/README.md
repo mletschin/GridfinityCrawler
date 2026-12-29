@@ -1,0 +1,8 @@
+# Off-camber turn and rock steps
+
+State: computer checked only. Not printed or driven. Same feet, 42 mm grid and base fit as the other 4 x 4 tiles.
+
+- `Off_Camber_Turn_4x4_WN10.stl`: a corner. In at the west edge, out at the north edge, both at 10 mm. The rock slab on the inside slopes about 19 degrees sideways, so the truck leans toward the outside of the turn. Turn the tile to use it in any corner.
+- `Rock_Steps_4x4_ES10_W52.stl`: from trail level (east and south edges, 10 mm) up uneven ledges at about 21, 31, 43 and 52 mm to the canyon rim (west edge, 52 mm). About 10 mm per step.
+
+Print without supports. Source: `source/generate_rock_tiles.py turn|steps`. Checks: `../x1-window-tile/source/check_x3_tile.py` (its edge check expects 10 mm everywhere, so it flags the 52 mm west edge of the steps on purpose) and `../../source/check_main_tray_canyon.py`.

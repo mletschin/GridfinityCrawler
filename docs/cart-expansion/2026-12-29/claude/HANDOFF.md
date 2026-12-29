@@ -155,3 +155,15 @@ The way down from the canyon now depends on the side tray, so V7_B4 is a swap-in
 Later the same day: the [log pile](../../../../experiments/log-pile/README.md) takes the log jam's spot in the table above, because scattered logs may crawl the same as rocks. The log jam is a swap-in, and a 1x2 big log fills open squares.
 
 **Correction, Dec 29, 2:14 PM (Mike):** the teeter can't sit in a corner, it has to be driven in one side and out the other. It swaps places with V7_B3. Front row is now X3 rock junction, log pile, teeter turned a quarter so it runs left to right, V7_B3 in the right corner. The only straight-through spot in this layout is the third one in front. The right side is now out and back across the teeter, not a loop, because the V5 climb's east side is closed.
+
+## Fourth update, Dec 29, 2:19 PM (Mike's requests, Claude's proposal)
+
+Mike asked for an off-camber corner, an uneven rock climb up to the bridge level in place of a drive-up ramp, and a teeter that is all 3D printed (screws and bolts are fine if needed, no rod). V7_B2 and the X3 rock junction are the same kind of obstacle, so V7_B2 becomes a swap-in, and so does the V5 climb.
+
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Back | Canyon and bridge | [Rock steps](../../../../experiments/rock-tiles/README.md) | V7_B3 deep ruts, turned half way round | Boulder Hill |
+| Front | X3 rock junction | Log pile | [Printed teeter](../../../../experiments/printed-teeter/README.md), left to right | [Off-camber turn](../../../../experiments/rock-tiles/README.md) |
+
+This makes a full loop: log pile, teeter, off-camber turn, hill, ruts, then up the rock steps to the bridge or back down to the log pile. ![Layout](main-tray-layout-v4.png)
+Computer checked with `source/check_main_tray_canyon.py`: no collisions, all driven edges match. Nothing new here is printed or driven. The canyon's outer wall still waits for measurements.
