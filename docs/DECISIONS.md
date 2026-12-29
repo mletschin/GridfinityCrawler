@@ -4,6 +4,7 @@ Newest first. One line per decision: date, who decided, what, and what it replac
 
 | Date | Who | Decision |
 |---|---|---|
+| Dec 29 | Mike | Bases can be any color, from whatever filament is on hand. Save grey, black and rock filament for other parts |
 | Dec 29 | Mike | GitHub is the shared source of truth. Both assistants record meaningful decisions and changes here |
 | Dec 29 | Mike | Buying the black U.S. General four-drawer cart with the attached side cabinet. Two Gridfinity terrain surfaces. Tall signature obstacles go on the cabinet, clear of a possible lid screen |
 | Dec 29 | Mike | No cart-specific geometry until he has measured it |
