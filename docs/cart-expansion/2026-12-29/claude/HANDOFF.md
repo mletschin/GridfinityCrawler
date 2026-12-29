@@ -167,3 +167,5 @@ Mike asked for an off-camber corner, an uneven rock climb up to the bridge level
 
 This makes a full loop: log pile, teeter, off-camber turn, hill, ruts, then up the rock steps to the bridge or back down to the log pile. ![Layout](main-tray-layout-v4.png)
 Computer checked with `source/check_main_tray_canyon.py`: no collisions, all driven edges match. Nothing new here is printed or driven. The canyon's outer wall still waits for measurements.
+
+**Dec 29, 3:07 PM (Mike):** the 1x2 layered shale filler is too geometric; he wants about three new 1x2 obstacles and a riser with Gridfinity on top and rock sides, so a big log can lead onto a riser with a small challenge, then to a raised section or back down. Claude's version is in [experiments/risers](../../../../experiments/risers/README.md). It fills one 4x4 space and can replace the rock steps. Computer checked only.
