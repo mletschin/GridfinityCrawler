@@ -15,6 +15,8 @@ A part can be approved for looks and still be untested for driving.
 
 ## Course parts
 
+**Every terrain part printed so far is a PETG test print, not a final part** (Mike, Dec 29). "Printed", "tested" and "approved" below describe the shape, not a finished piece.
+
 | Part | State | What we know |
 |---|---|---|
 | `tested/V5_Easy_Right_Three_Way_4x4` | **Physically tested** | Jeep climbed the 42 mm right turn on video. About a 6 h print |
