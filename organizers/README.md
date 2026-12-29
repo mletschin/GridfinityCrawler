@@ -6,5 +6,6 @@
 |---|---|---|
 | `Truck_Stand_2x5_SCX30` | 83.5 x 209.5 x 12 mm, about 43 g | Each axle's tyres drop between two bars, so the truck cannot roll. Built for a 99 mm wheelbase and 32 to 36 mm tyres |
 | `Body_Tray_2x5_SCX30` | 83.5 x 209.5 x 24 mm, about 44 g | A spare body sits over a 46 x 56 mm centre frame. Needs a body more than about 47 mm wide inside |
+| `Controller_Cradle_3x5_SLT2` | 125.5 x 209.5 x 20 mm, about 80 g | A Spektrum SLT2 lies on its side, wheel up, inside a low wall that follows its shape. Needs about 100 mm (4 in) of drawer height. Outline traced from photos, so test the fit before printing several |
 
 Fits the standard 42 mm frames, no magnets. Print flat, no supports, PETG or PLA, 0.2 mm layers, 3 walls. Rebuild and check: `python generate_organizers.py`.

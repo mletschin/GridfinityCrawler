@@ -38,7 +38,22 @@ def body_tray():
     m = tray(2, 5, 8.2); frame = rrect(46, 56, 4).extrude(23.5).translate((0, 0, .5)) - rrect(46 - 2 * T, 56 - 2 * T, 4 - T).extrude(40).translate((0, 0, 0))
     return m + (frame ^ inside(2, 5))
 
-PARTS = {'Truck_Stand_2x5_SCX30': (truck_stand, 2, 5), 'Body_Tray_2x5_SCX30': (body_tray, 2, 5)}
+# Spektrum SLT2 lying on its side, wheel up: outline traced from photos with a tape, so good to about 5 mm. Loose on purpose.
+SLT2 = [
+    (-63.1, -64.9), (-63.3, -63.3), (-60.8, -43), (-59.3, -40.7), (-7.7, -35.1), (-4.9, -33.6), (-2.7, -30), (-2.3, -27.6), (-3.4, -20.5), (-11.3,
+    -13.2), (-11.9, -10.7), (-7.2, -5), (0.5, -1.4), (2.5, 0.8), (15.1, 54.5), (14.6, 58.1), (7.8, 70), (5.6, 71.2), (-3.7, 72.9), (-5.6, 74.8),
+    (-5.7, 77.3), (-0.9, 89.1), (1.5, 90.2), (14.5, 90), (61.7, 78.5), (63.3, 77.6), (64.1, 76.5), (64.4, 74.8), (62.5, 64.9), (52.4, 51.1), (46.9,
+    21.7), (38.1, -1.9), (34.8, -22.6), (36, -27.4), (38.6, -32.4), (40.8, -33.4), (49.4, -34.7), (59.8, -44.8), (63.2, -60.8), (62.8, -62.2), (58.3,
+    -67.7), (56.8, -68.7), (-10.6, -86.8), (-50.2, -87.6), (-51.6, -87.3), (-52.8, -86.2)]
+def controller_cradle():
+    """The controller lies flat inside a low wall that follows its shape. Slats keep the head and grip base from dropping between the feet."""
+    W, H = 3 * P - .5, 5 * P - .5; room = m3.CrossSection([SLT2[::-1]]) ^ rrect(W - 2 * T, H - 2 * T, 3.75 - T)
+    wall = (room.offset(T, m3.JoinType.Round) - room).extrude(19.5).translate((0, 0, .5))
+    slat = [M.cube((T, H, 6)).translate((x - T / 2, -H / 2, .5)) for x in (-P, 0, P)] + [M.cube((W, T, 6)).translate((-W / 2, y - T / 2, .5)) for y in np.arange(-2, 3) * P]
+    return tray(3, 5, 12.) + ((wall + (union(slat) ^ room.extrude(10))) ^ inside(3, 5))
+
+PARTS = {'Truck_Stand_2x5_SCX30': (truck_stand, 2, 5), 'Body_Tray_2x5_SCX30': (body_tray, 2, 5),
+         'Controller_Cradle_3x5_SLT2': (controller_cradle, 3, 5)}
 
 if __name__ == '__main__':
     for n, (f, nx, ny) in PARTS.items():
@@ -59,4 +74,5 @@ if __name__ == '__main__':
             ty = union([M.cylinder(14, r - .02, r - .02, 96).translate((0, 0, -7)).rotate((0, 90, 0)).translate((x, y, zc)) for x in (-27, 27) for y in (-49.5, 49.5)])
             print(f'  {D} mm tyres: bottom {zc - r:.1f} mm, sinks {REST - (zc - r):.1f} below the bars, overlap {(ty ^ m).volume():.3f}, clear of the hub ribs')
             sill = zc - r + 20; body = M.cube((74, 164.4, 50)).translate((-37, -82.2, sill)); print(f'     Defender sill at {sill:.1f}, wall top 12, overlap {(body ^ m).volume():.3f}, total height about {zc - r + 82:.0f}')
+        if 'Controller' in n: assert b[5] > 19.9 and m.slice(15).num_contour() == 2, 'wall missing or broken'
         save(m, str(HERE / (n + '.stl')))
