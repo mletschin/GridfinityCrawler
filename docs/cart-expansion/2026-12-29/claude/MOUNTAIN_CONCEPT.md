@@ -48,6 +48,7 @@ All geometry only. No grip, suspension or weight.
 - Hollow shell with ribs. Weight stays low.
 - **110 mm** of clear height in the lower lane. The Defender with its cage is about 90 mm tall now and 95 once the body is raised. The picture was drawn with 100.
 - Summit swaps later: rock crown, fire tower, waterfall chute.
+- **Old mine theme (Mike's idea, Dec 29):** weathered mine doors and timbers in light wood-color PLA. Suggested use: a timber frame around the lower lane entrance, plus a boarded-up side shaft that is only scenery. The frame must keep the full 110 mm of height and the lane width.
 
 ## Joining the two trays
 
