@@ -26,8 +26,9 @@ A part can be approved for looks and still be untested for driving.
 | `.../X3_Core_2x2_Organic_Boulders` | **Approved** for looks, **printed** | The benchmark for rock. Screw hole looks open in photos. Drive test not reported |
 | `.../X3_B2_Rock_Junction_4x4_NESW10` | Computer checked | V7_B2 redone in the X3 style with four ports. See [notes](../experiments/x1-window-tile/X3_TILE_NOTES.md) |
 | `.../X1_Base_4x4_Anchor_M3`, `X1_Window_Tile_4x4_NESW10`, `X1_Core_2x2_Ledges`, `X1_A2_Tunnel_Floor_Lift_Out` | Computer checked | |
-| `v7/` other parts, `v8/`, `addons/`, `base/` | Computer checked | V8 upper level H109 is still provisional. Back in the proposed main tray layout (Dec 29). The low road under the A2 roof fits the Jeep, not the caged Defender, see conflict 3 in the [handoff](cart-expansion/2026-12-29/claude/HANDOFF.md) |
-| `experiments/suspension-bridge/` deck and rope rail | Computer checked | Fits the slat bridge bolt holes. Not printed or load tested |
+| `v7/` other parts, `v8/`, `addons/`, `base/` | Computer checked | V8 upper level H109 is still provisional. Not in the current main tray proposal. The low road under the A2 roof fits the Jeep, not the caged Defender, see conflict 3 in the [handoff](cart-expansion/2026-12-29/claude/HANDOFF.md) |
+| `experiments/canyon-bridge/` canyon tile, one-piece log bridge, click test | Computer checked | Proposed. Print the click test first |
+| `experiments/suspension-bridge/` deck and rope rail | Computer checked | Set aside Dec 29: rigid, Mike wants a bridge that moves |
 | `v9/` | Computer checked | Review kit. Attachment standard not agreed |
 | `experiments/mine-entrance/` frame, doors, side shaft | Computer checked | Scenery for the mountain's lower lane. Does not depend on cart size |
 | [Mountain, cliff trail, tray connection](cart-expansion/2026-12-29/claude/MOUNTAIN_CONCEPT.md) | **Proposed** | Placeholder sizes, picture only |

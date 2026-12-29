@@ -126,3 +126,16 @@ Mike found the flat main-tray layout boring and asked for the climbs, suspension
 - This replaces the "no tunnel in the main tray" suggestion above. Flat tiles become swap-ins.
 
 Picture: [main-tray-levels.png](concept/main-tray-levels.png). Check: `python source/check_main_tray_levels.py`.
+
+## Second update, Dec 29: canyon with a swinging bridge
+
+Mike turned down the rigid bridge. This proposal replaces the table above. Still 16 x 8 squares until he measures.
+
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Back | V5 climb | Canyon tile with log bridge | V7_B4 turned a quarter left | Boulder Hill |
+| Front | X3 rock junction | Log Crossing + Rock Garden | V7_B3 deep ruts | X1 window tile + X3 core |
+
+- One climb up to 52 mm, the canyon, one descent. No tile over 70 mm (the bridge posts reach 84), so the 125 and 137 mm tiles, the roof and its posts are not needed.
+- Mike doesn't need the bridge to be drivable. It is sized for a truck, strength untested.
+- Edge heights and collisions checked with `python source/check_main_tray_canyon.py`. Picture: [main-tray-canyon.png](concept/main-tray-canyon.png). Parts: [canyon-bridge](../../../../experiments/canyon-bridge/README.md).
