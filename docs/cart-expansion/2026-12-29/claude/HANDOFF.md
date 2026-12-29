@@ -139,3 +139,15 @@ Mike turned down the rigid bridge. This proposal replaces the table above. Still
 - One climb up to 52 mm, the canyon, one descent. No tile over 70 mm (the bridge posts reach 84), so the 125 and 137 mm tiles, the roof and its posts are not needed.
 - Mike doesn't need the bridge to be drivable. It is sized for a truck, strength untested.
 - Edge heights and collisions checked with `python source/check_main_tray_canyon.py`. Picture: [main-tray-canyon.png](concept/main-tray-canyon.png). Parts: [canyon-bridge](../../../../experiments/canyon-bridge/README.md).
+
+## Third update, Dec 29: canyon moves left, log jam replaces the lined-up logs
+
+- The canyon's outer side has to let trucks out to the side tray, so it can be taller than 52 mm. Height waits for Mike's measurements. **Don't treat Canyon_4x4_WE52 as final.**
+- Mike wants scattered logs on a full 4x4 and doubts the window tile. It leaves the tray. The small rock cores still fit it if it is wanted elsewhere.
+
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Back | Canyon, out to the side tray | V5 climb, turned half way round | V7_B2, turned half way round | Boulder Hill |
+| Front | X3 rock junction | [Log jam](../../../../experiments/log-jam/README.md) | V7_B3 deep ruts | V7 teeter |
+
+The way down from the canyon now depends on the side tray, so V7_B4 is a swap-in. The teeter edge measured 7.6 mm where V7_B3 is 10.3, a small step. `python source/check_main_tray_canyon.py` checks this layout.

@@ -28,6 +28,7 @@ A part can be approved for looks and still be untested for driving.
 | `.../X1_Base_4x4_Anchor_M3`, `X1_Window_Tile_4x4_NESW10`, `X1_Core_2x2_Ledges`, `X1_A2_Tunnel_Floor_Lift_Out` | Computer checked | |
 | `v7/` other parts, `v8/`, `addons/`, `base/` | Computer checked | V8 upper level H109 is still provisional. Not in the current main tray proposal. The low road under the A2 roof fits the Jeep, not the caged Defender, see conflict 3 in the [handoff](cart-expansion/2026-12-29/claude/HANDOFF.md) |
 | `experiments/canyon-bridge/` canyon tile, one-piece log bridge, click test | Computer checked | Proposed. Print the click test first |
+| `experiments/log-jam/` ground tile and nine loose logs | Computer checked | Proposed. Replaces the 2x4 log crossing and rock garden |
 | `experiments/suspension-bridge/` deck and rope rail | Computer checked | Set aside Dec 29: rigid, Mike wants a bridge that moves |
 | `v9/` | Computer checked | Review kit. Attachment standard not agreed |
 | `experiments/mine-entrance/` frame, doors, side shaft | Computer checked | Scenery for the mountain's lower lane. Does not depend on cart size |
