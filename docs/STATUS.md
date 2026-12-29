@@ -34,7 +34,7 @@ A part can be approved for looks and still be untested for driving.
 |---|---|---|
 | `organizers/Car_Kit_3x5_SLT2` | Printing Dec 29, due about 11:45 AM ET | Fit unknown. Shape taken from photos |
 | `organizers/Body_Wheel_Tray_2x5_SCX30` | Same plate | Fit unknown |
-| `organizers/Drawer_Base_Stack_One_7x8_Drawer` | Printing Dec 29, due about 9:40 AM ET | Snapping the stack apart is untested |
+| `organizers/Drawer_Base_Stack_One_7x8_Drawer` | **Physically tested** for separating | Printed Dec 29 on the A1 Mini, about 2.5 h, 66 g. Mike: it worked for the 4x4 and 4x3. Fit in the cart drawer not tested |
 | `organizers/Truck_Stand_2x5_SCX30`, single drawer bases | Computer checked | |
 | `organizers/Controller_Cradle...`, both `Power_Box...`, `Car_Kit_Wheels...`, `Body_Tray...` | Legacy | Replaced by the car kit and body wheel tray |
 | `accessories/magnet-pads` | Printed | Waiting for magnets, due Dec 30 |
