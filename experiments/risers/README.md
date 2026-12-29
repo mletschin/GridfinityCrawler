@@ -4,8 +4,8 @@ State: computer checked only. Not printed or driven. Trucks cross the short way 
 
 | File | What | About |
 |---|---|---|
-| `Riser_1x2_Up_21` | Rock sides, Gridfinity on top. Trail level 10 becomes 31 mm | 26 g |
-| `Riser_1x2_Up_42` | Same, taller. Trail level becomes 52 mm, the canyon rim | 42 g |
+| `Riser_1x2_Up_21_v2` | Rock sides, Gridfinity on top. Trail level 10 becomes 31 mm | 26 g |
+| `Riser_1x2_Up_42_v2` | Same, taller. Trail level becomes 52 mm, the canyon rim | 42 g |
 | `Boulders_1x2` | Two boulders and small rocks | 20 g |
 | `Ledge_Step_1x2_W10_E20` | Goes from 10 up to about 20 mm, so a riser is two smaller steps. Turn it round to step down | 21 g |
 | `Tree_Stump_1x2` | Stump with roots, 27 mm. Change to wood filament at 11 mm | 20 g |
@@ -20,3 +20,5 @@ Setups:
 - Up and over: big log, 21 riser with boulders, 21 riser with stump, ledge step turned round on the ground.
 
 Source: `source/generate_risers.py`. Checks: `source/check_risers.py [part name]`.
+
+**v2 (Dec 29):** Mike found v1 looked like two flat plates with filling. In v2 the boulders fill the sides, some from the base to the top edge, and nothing passes the 41.5 x 83.5 outline. The socket wall is broken: the tips of the tall boulders, the corners and the middle rib hold the piece on top. The v1 files stay in `STLs/`; their generator is in the git history (commit e52642a).

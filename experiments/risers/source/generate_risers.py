@@ -9,10 +9,11 @@ from pathlib import Path
 ROOT_ = Path(__file__).resolve().parents[3]; sys.path[:0] = [str(ROOT_ / 'experiments/x1-window-tile/source')]
 from generate_x3_tile import *
 from course import hole
+import generate_x3_boulder as BB
 OUTDIR = Path(__file__).resolve().parent.parent / 'STLs'
 WX, WY = P / 2 - .25, P - .25                       # half outline, 41.5 x 83.5
 RIM, LEDGE, POCKET = 3.6, 10.4, 3.7                 # socket wall above the seat; screw head seat; room round the head and driver
-NAMES = dict(riser21='Riser_1x2_Up_21', riser42='Riser_1x2_Up_42', boulders='Boulders_1x2', ledge='Ledge_Step_1x2_W10_E20', stump='Tree_Stump_1x2', base='Riser_Base_4x4_M3_Nuts')
+NAMES = dict(riser21='Riser_1x2_Up_21_v2', riser42='Riser_1x2_Up_42_v2', boulders='Boulders_1x2', ledge='Ledge_Step_1x2_W10_E20', stump='Tree_Stump_1x2', base='Riser_Base_4x4_M3_Nuts')
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 OUT2 = rrect(2 * WX, 2 * WY, 3.75)
 
@@ -25,7 +26,7 @@ class Small(Rock):
             F = np.full((n, n, n), 1e9); c = s.c.copy(); s.c = np.zeros(3); add_stone(F, o, h, o, (0, 0, 0), (n, n, n), *s.args(True)); g = o + np.argwhere(F < 0) * h
             s.c = c; s.c[2] = top - g[:, 2].max(); v = g[g[:, 2] + s.c[2] > EDGE - 1]
             for q, w in ((0, WX - s.gap), (1, WY - s.gap)): s.c[q] = np.clip(s.c[q], -w - v[:, q].min(), w - v[:, q].max()) if np.ptp(v[:, q]) < 2 * w else -(v[:, q].min() + v[:, q].max()) / 2
-class Face(Small): gap = .15
+class Wall(Small): gap = -1.7                       # pushed out past the outline, then worn back to it, so boulders keep a broad face from base to top edge
 K = dict(joints=11, wear=.14, warp=.15, scars=2, flakes=1, cracks=1, split=.6)
 S_ = lambda *a, **k: Small(*a, **{**K, **k})
 
@@ -41,26 +42,49 @@ def finish(top, slab):
 def rim2(X, Y): a, b = WX - abs(X), WY - abs(Y); return np.minimum(a, b) - np.maximum(4 - abs(a - b), 0) ** 2 / 16
 
 # --- risers ----------------------------------------------------------------
+@njit(cache=True, parallel=True)
+def wear_noise(N, x0, h, z0, s):
+    for i in prange(N.shape[0]):
+        for j in range(N.shape[1]):
+            for k in range(N.shape[2]):
+                x, y, z = x0 + i * h, x0 + j * h, z0 + k * h; N[i, j, k] = .6 * noise(x * .09, y * .09, z * .11, 700 + s) + .5 * noise(x * .2, y * .2, z * .24, 710 + s) + .18 * noise(x * .5, y * .5, z * .5, 720 + s)
+
 def riser(H, h, seed):
-    """Boulders stacked round a core, a flat cap, two sockets, and a screw seat at each corner."""
-    r = np.random.default_rng(seed); x0, X, Y, F = fields(h, H + RIM + 2); Z = Z0 + h * np.arange(F.shape[2])[None, None]; stones = []; n = 1 if H < 30 else 3; tall = (H - 6) / n
-    for lv in range(n):
-        for sx in (-1, 1):                                      # long faces
-            y = -WY + r.uniform(0, 5)
-            while y < WY - 4:
-                b = r.uniform(8, 15); a = r.uniform(8, 11); top = 8 + tall * (lv + 1) + r.uniform(-3, 2.5) + (2 if n == 1 else 0); stones.append(Face(sx * 30, y + b, min(top, H + 1), a, b, tall * r.uniform(.62, .85) + 2, r.uniform(-14, 14), r.uniform(-9, 9), seed * 40 + len(stones), **{**K, 'wear': r.uniform(.08, .17), 'joints': int(r.integers(9, 13))})); y += 2 * b * r.uniform(.78, .95)
-        for sy in (-1, 1):                                      # ends
-            for x in (-9, 8): stones.append(Face(x + r.uniform(-3, 3), sy * 60, min(8 + tall * (lv + 1) + r.uniform(-3, 2), H + 1), r.uniform(9, 12), r.uniform(8, 11), tall * .75 + 2, r.uniform(-20, 20), r.uniform(-9, 9), seed * 40 + len(stones), **K))
+    """An outcrop: boulders of mixed height round a core, some running from the base to the top edge. The two sockets are sunk into it."""
+    global Z0
+    Z0 = BB.Z0 = 3.4; LO, HI = 4.75, H + RIM; r = np.random.default_rng(seed); x0, X, Y, F = fields(h, HI + 3); Z = Z0 + h * np.arange(F.shape[2])[None, None]; stones, tips = [], []
+    def column(face, at_, b, full):
+        """Stones above one stretch of wall: one tall one, or a few stacked with uneven joints."""
+        k = 1 if full else (2 if H < 30 else int(r.integers(2, 4))); cut = np.sort(np.clip(np.linspace(LO, HI, k + 1) + r.uniform(-.16, .16, k + 1) * (HI - LO), LO, HI)); cut[0], cut[-1] = LO, HI
+        for i, (lo, hi) in enumerate(zip(cut, cut[1:])):
+            c = (hi - lo) / 2; d = r.uniform(8, 11); w = b * r.uniform(.95, 1.2); top = hi + (r.uniform(1., 3.) if full else r.uniform(-2.8, 1.8) if i == k - 1 else r.uniform(.5, 2)); x, y = (face * 30, at_ + r.uniform(-1, 1)) if abs(face) == 1 else (at_, face * 30)
+            q = dict(K, wear=r.uniform(.07, .15), warp=r.uniform(.13, .19), joints=int(r.integers(9, 13)), split=r.uniform(.4, .8)); a_, b_ = (d, w) if abs(face) == 1 else (w, d)
+            stones.append(Wall(x, y, top, a_, b_, c * r.uniform(1.15, 1.35) + 2.5, r.uniform(-13, 13), r.uniform(-7, 7), seed * 60 + len(stones), **q))
+    for sx in (-1, 1):
+        y, was = -WY + 1, bool(r.integers(2))
+        while y < WY - 5: b = r.uniform(7, 13); was = not was if r.random() < .8 else was; column(sx, y + b, b, was); was and tips.append((sx, y + b, b * .8)); y += 2 * b * r.uniform(.82, .96)
+    for sy in (-2, 2): column(sy, -8 + r.uniform(-2, 2), 10, sy > 0); column(sy, 9 + r.uniform(-2, 2), 9, sy < 0)
+    for sx in (-1, 1):
+        for sy in (-1, 1): stones.append(Wall(sx * 30, sy * 60, HI + r.uniform(-7, 2) if r.random() < .6 else LEDGE + r.uniform(3, 7), r.uniform(8, 10), r.uniform(8, 10), H * .62 if H < 30 else r.uniform(16, 27), r.uniform(0, 90), r.uniform(-6, 6), seed * 60 + len(stones), **dict(K, wear=.12)))      # corners
     for s in stones: s.into(F, x0, h)
-    n3 = np.empty_like(X); fill_noise(n3, X * 1.3 + seed, Y * 1.3); core = np.maximum(abs(X) - WX, abs(Y) - WY)[:, :, None] + 5.2 + .9 * n3[:, :, None] + .8 * np.sin(Z / 2.3 + 2 * n3[:, :, None]); F = -np.logaddexp(-F / .5, -core / .5) * .5
-    # cap: solid where the socket needs it, chipped along the outside, with an uneven top edge
-    n4 = np.empty_like(X); fill_noise(n4, X * 3.1 - seed, Y * 3.1); chip = np.clip(.45 + .75 * n4[:, :, None] + .35 * np.sin(Z * 1.7 + 5 * n3[:, :, None]), 0, 1.25)
-    box = np.maximum(np.maximum(abs(X) - WX, abs(Y) - WY)[:, :, None] + chip, H - 1.6 - Z); F = np.minimum(F, box); F = np.maximum(F, Z - (H + RIM - .75 + .75 * np.clip(1.6 * n4[:, :, None] + .3, -1, 1)))
-    m = finish(solid(F, x0, h), SLAB_TOP).trim_by_plane((0, 0, -1), -(H + RIM)); m -= at(hole().trim_by_plane((0, 0, 1), 0), cells(1, 2)).translate((0, 0, H))
-    sq = rrect(2 * WX, 2 * WY, .8); pad = M.batch_hull([OUT2.extrude(.01).translate((0, 0, 4.9)), sq.extrude(.01).translate((0, 0, 6.6)), sq.extrude(.01).translate((0, 0, LEDGE - .01))])     # squarer corners give the screw head more to hold
-    m += M.batch_boolean([M.cylinder(LEDGE - 4.9, 6, 6, 48).translate((sx * P / 2, sy * P, 4.9)) for sx in (-1, 1) for sy in (-1, 1)], ADD) ^ pad     # solid seat under each screw head
-    m -= M.batch_boolean([M.cylinder(80, POCKET, POCKET, 48).translate((sx * P / 2, sy * P, LEDGE)) for sx in (-1, 1) for sy in (-1, 1)], ADD)
-    m -= M.batch_boolean([M.cylinder(12, 1.75, 1.75, 32).translate((sx * P / 2, sy * P, 0)) for sx in (-1, 1) for sy in (-1, 1)], ADD)
+    n3, n4 = np.empty_like(X), np.empty_like(X); fill_noise(n3, X * 1.3 + seed, Y * 1.3); fill_noise(n4, X * 1.9 - seed, Y * 1.9); D = np.maximum(abs(X) - WX, abs(Y) - WY)[:, :, None]; n3, n4 = n3[:, :, None], n4[:, :, None]
+    rough = np.empty_like(F); wear_noise(rough, x0, h, Z0, seed); face_ = D + .15 + np.clip(.7 + 2.1 * rough, 0, np.where(Z > H - 2, .45, 2.6)); F = np.logaddexp(F / .35, face_ / .35) * .35          # the outline is a rough, weathered face, not a cut
+    core = D + 5.4 + 1.1 * n3 + .8 * np.sin(Z / 2.3 + 3 * n3); F = -np.logaddexp(-F / .5, -core / .5) * .5
+    shelf = np.maximum(D + np.clip(2.1 + 1.6 * n4 + .5 * np.sin(Z + 4 * n3), .9, 2.9), np.maximum(H - 2 + 1.2 * n3 - Z, Z - (H + .9 + 1.6 * n4))); F = np.minimum(F, shelf)      # what the socket floor needs, broken back between the boulders
+    tooth = np.full(X.shape, -9.)                                       # the tips of the tall boulders stand up along the long sides and stop the piece on top from sliding under a truck
+    for sx, y, w in tips: tooth = np.maximum(tooth, np.where(X * sx > 0, 4.6 - 7 * np.abs((Y - y) / w) ** 2.6 + .8 * n4[:, :, 0], -9))
+    tooth = np.where(abs(Y) < WY - 5, tooth, -9.)[:, :, None]
+    tip = np.logaddexp((D + .3 + np.clip(.3 + 1.5 * rough, 0, 1.6) * np.clip((H + .6 - Z) / 1.5, .25, 1) + .42 * np.maximum(H - 1.5 - Z, 0)) / .5, (Z - H - tooth) * .7 / .5) * .5
+    F = -np.logaddexp(-F / .6, -tip / .6) * .6; F = np.maximum(F, Z - (HI + 1.5)); top = (solid(F, x0, h) ^ OUT2.extrude(90).translate((0, 0, LO - .02))).trim_by_plane((0, 0, -1), -HI); m = top + at(foot(), cells(1, 2)); Z0 = BB.Z0 = 7.
+    corners = [(sx * P / 2, sy * P) for sx in (-1, 1) for sy in (-1, 1)]; each = lambda q, z=0: M.batch_boolean([q.translate((x, y, z)) for x, y in corners], ADD)
+    sq = rrect(2 * WX, 2 * WY, .8); pad = M.batch_hull([OUT2.extrude(.01).translate((0, 0, 4.7)), sq.extrude(.01).translate((0, 0, 6.4)), sq.extrude(.01).translate((0, 0, LEDGE - .01))])
+    m += each(M.cylinder(LEDGE - 4.7, 6., 4.2, 40), 4.7) ^ pad                                      # squarer corners give the screw head more to hold
+    m = m - at(hole().trim_by_plane((0, 0, 1), 0), cells(1, 2)).translate((0, 0, H)) - each(M.cylinder(80, POCKET, POCKET, 48), LEDGE) - each(M.cylinder(12, 1.75, 1.75, 32))
+    low = m.trim_by_plane((0, 0, -1), -H); rim = []; below = low.slice(H - .02)                     # rebuild the thin socket wall in 0.1 mm layers without crumbs or fins under 0.8 mm
+    for z in np.arange(H, HI - .01, .1):
+        c = m.slice(float(z + .05)); c = c.offset(-.4, m3.JoinType.Round).offset(.4, m3.JoinType.Round) ^ c ^ below.offset(.12, m3.JoinType.Round); c = m3.CrossSection.batch_boolean([q for q in c.decompose() if (q ^ below).area() > .5 and q.area() > 2] or [m3.CrossSection()], ADD); below = c
+        if c.area() > 0: rim.append(c.extrude(.102).translate((0, 0, float(z) - .002)))
+    m = low + M.batch_boolean(rim, ADD)
     return max(m.decompose(), key=lambda q: q.volume())
 
 # --- small obstacles -------------------------------------------------------
