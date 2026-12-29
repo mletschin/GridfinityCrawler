@@ -41,3 +41,5 @@ python source/drive_check.py turn 2
 X3 has its own commands in [X3_TEST_NOTES.md](X3_TEST_NOTES.md).
 
 `source/render_x1.py` makes the picture and needs `bpy`.
+
+4x4 rock junction in the X3 style, awaiting review: [X3_TILE_NOTES.md](X3_TILE_NOTES.md).
