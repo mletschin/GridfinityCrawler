@@ -8,5 +8,6 @@
 | `Body_Tray_2x5_SCX30` | 83.5 x 209.5 x 24 mm, about 44 g | A spare body sits over a 46 x 56 mm centre frame. Needs a body more than about 47 mm wide inside |
 | `Controller_Cradle_3x5_SLT2` | 125.5 x 209.5 x 20 mm, about 80 g | A Spektrum SLT2 lies on its side, wheel up, inside a low wall that follows its shape. Needs about 100 mm (4 in) of drawer height. Outline traced from photos, so test the fit before printing several |
 | `Power_Box_3x3_LiPo_AA_USB` | 125.5 x 125.5 x 32 mm, roughly 120 g at 10% infill | 15 upright slots for SCX30 2S 160 mAh packs (42 x 15 x 9 mm), 16 AA cells, and an open bin for the USB charger and its cable. Solid base: slice with 10% infill |
+| `Power_Box_3x3_6LiPo_12AA_3USB` | 125.5 x 125.5 x 28 mm, roughly 140 g at 10% infill | **Use this one for three cars.** 6 pack slots (16 x 10 mm), 12 round AA holes (15 mm), 3 dummy USB-A sockets that hold the chargers upright, and a cable trough. A charger standing in it is about 113 mm tall plus the cable bend |
 
 Fits the standard 42 mm frames, no magnets. Print flat, no supports, PETG or PLA, 0.2 mm layers, 3 walls. Rebuild and check: `python generate_organizers.py`.

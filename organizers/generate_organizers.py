@@ -63,9 +63,25 @@ def power_box():
     holes += [hole(x0 + 3 * (bw + T) + i * (aw + T), y1 - (j + 1) * aw - j * T, aw, aw) for i in range(4) for j in range(4)]
     room = rrect(iw, iw, 3.75 - T).extrude(Z).translate((0, 0, F)); return body - (union(holes) ^ room) - (hole(x0, -iw / 2, iw, iw - deep) ^ room)
 
+def flare(w, d, r, z0, top, f):
+    """Slot from z0 to top whose mouth widens by f on every side."""
+    return rrect(w, d, r).extrude(top - z0 + 1).translate((0, 0, z0)) + M.batch_hull([rrect(w, d, r).extrude(.01).translate((0, 0, top - f)), rrect(w + 2 * f, d + 2 * f, r + f).extrude(.01).translate((0, 0, top))])
+
+def power_box_three_cars():
+    """For three cars: 6 packs in 16 x 10 mm slots, 12 AA in 15 mm round holes, 3 USB-A sockets (no electrics) that hold the chargers
+    upright, and a trough for their cables. Solid base and blocks, meant for 10 percent infill."""
+    W, F, Z, ZU = 3 * P - .5, 5.6, 28., 25.2; e = W / 2; deep, usb = 57., 25.
+    m = union([foot(False).translate((x, y, 0)) for x, y in cells(3, 3)]) + rrect(W, W, 3.75).extrude(Z - 4.73).translate((0, 0, 4.73))
+    packs = [flare(16, 10, .6, F, Z, 1.5).translate((-e + 14 + 23 * i, -e + 10.5 + 18 * j, 0)) for i in range(2) for j in range(3)]
+    aa = [(M.cylinder(40, 7.5, 7.5, 96).translate((0, 0, F)) + M.cylinder(1.01, 7.5, 8.5, 96).translate((0, 0, Z - 1))).translate((e - 10.5 - 18.5 * i, -e + 10 + 18.5 * j, 0)) for i in range(4) for j in range(3)]
+    ports = [flare(12.6, 5.1, .4, F, ZU, 1).translate((41 * i, e - usb / 2, 0)) for i in (-1, 0, 1)]
+    step = M.cube((W + 2, usb + 1, 20)).translate((-e - 1, e - usb, ZU)); trough = rrect(W - 2 * T, W - deep - usb, 2.5).extrude(40).translate((0, (deep - usb) / 2, F))
+    return m - union(packs + aa + ports + [step, trough])
+
 PARTS = {'Truck_Stand_2x5_SCX30': (truck_stand, 2, 5), 'Body_Tray_2x5_SCX30': (body_tray, 2, 5),
          'Controller_Cradle_3x5_SLT2': (controller_cradle, 3, 5),
-         'Power_Box_3x3_LiPo_AA_USB': (power_box, 3, 3)}
+         'Power_Box_3x3_LiPo_AA_USB': (power_box, 3, 3),
+         'Power_Box_3x3_6LiPo_12AA_3USB': (power_box_three_cars, 3, 3)}
 
 if __name__ == '__main__':
     for n, (f, nx, ny) in PARTS.items():
