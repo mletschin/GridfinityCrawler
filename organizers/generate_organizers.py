@@ -78,10 +78,35 @@ def power_box_three_cars():
     step = M.cube((W + 2, usb + 1, 20)).translate((-e - 1, e - usb, ZU)); trough = rrect(W - 2 * T, W - deep - usb, 2.5).extrude(40).translate((0, (deep - usb) / 2, F))
     return m - union(packs + aa + ports + [step, trough])
 
+# Room for the SLT2 including its trigger, 2.5 to 4.5 mm outside the traced outline
+SLT2_ROOM = [
+    (-64.6, -62.2), (-64.9, -60.5), (-62.2, -38.4), (-61, -34.5), (-60.1, -33.3), (-45.3, -21.6), (-44.1, -19.6), (-43.6, -16.5), (-42.8, -15),
+    (-40.9, -14.2), (-31, -13.6), (-29.1, -12.6), (-26.8, -9.9), (-25.5, -9.2), (-17.7, -9.1), (-15.9, -8.6), (-14, -7.4), (-8.1, -0.8), (-1.1, 2.5),
+    (1.3, 5.2), (13.6, 57.9), (12.9, 61.8), (7.2, 71.9), (4.6, 73.4), (-4.1, 75), (-5.6, 76), (-6.6, 77.4), (-6.7, 80.6), (-1.6, 92.8), (1.3, 94.1),
+    (14.6, 94), (61.9, 82.4), (63.9, 81.4), (65, 79.9), (65.4, 78), (63.6, 68), (55, 56.2), (54, 54.3), (48.4, 24.4), (39.6, 0.7), (36.4, -19.4),
+    (37.4, -24), (38.6, -26.5), (39.7, -27.8), (42.3, -29.1), (50, -30.2), (61.3, -41.3), (64.9, -58.2), (64.4, -59.6), (59.2, -66), (57.6, -67),
+    (-10.3, -85.2), (-51.4, -86.2), (-52.8, -85.7), (-53.8, -84.7)]
+def car_kit():
+    """Everything for one car: SLT2 lying flat, USB charger with its cable, 2 packs, 4 AA, and a 110 x 13 mm recess for a name label.
+    Solid, meant for the lowest infill that prints well (5 to 8 percent)."""
+    W, H, F, Z = 3 * P - .5, 5 * P - .5, 5.6, 24.; e, h = W / 2, H / 2
+    m = union([foot(False).translate((x, y, 0)) for x, y in cells(3, 5)]) + rrect(W, H, 3.75).extrude(Z - 4.73).translate((0, 0, 4.73))
+    ro = lambda x0, y0, x1, y1: rrect(x1 - x0, y1 - y0, 2.5).translate(((x0 + x1) / 2, (y0 + y1) / 2))
+    room = m3.CrossSection([SLT2_ROOM if m3.CrossSection([SLT2_ROOM]).area() > 0 else SLT2_ROOM[::-1]]); inner = rrect(W - 2 * T, H - 2 * T, 3.75 - T)
+    bins = ro(-e + T, -16, -31.5, h - T) + ro(-e + T, 77.5, -2, h - T) + ro(-40, -16, 0, 17)
+    bins = (bins - room.offset(T, m3.JoinType.Round)).offset(-1, m3.JoinType.Round).offset(1, m3.JoinType.Round)
+    pocket = ((room ^ inner) + (bins ^ inner)).extrude(40).translate((0, 0, F))
+    packs = [flare(10, 16, .6, F, Z, 1).translate((x, 65.5, 0)) for x in (-24.5, -11.5)]
+    aa = [(M.cylinder(40, 7.5, 7.5, 96) + M.cylinder(1.01, 7.5, 8.5, 96).translate((0, 0, Z - F - 1))).translate((x, y, F)) for x in (-21, -3.5) for y in (28, 45.8)]
+    label = rrect(110, 13, 1).extrude(5).translate((0, -h + 8.7, Z - .6))
+    sides = M.cube((W + 2, 66, 20)).translate((-e - 1, -83, 18))     # lower rim beside the wide part of the head
+    return m - union([pocket, label, sides] + packs + aa)
+
 PARTS = {'Truck_Stand_2x5_SCX30': (truck_stand, 2, 5), 'Body_Tray_2x5_SCX30': (body_tray, 2, 5),
          'Controller_Cradle_3x5_SLT2': (controller_cradle, 3, 5),
          'Power_Box_3x3_LiPo_AA_USB': (power_box, 3, 3),
-         'Power_Box_3x3_6LiPo_12AA_3USB': (power_box_three_cars, 3, 3)}
+         'Power_Box_3x3_6LiPo_12AA_3USB': (power_box_three_cars, 3, 3),
+         'Car_Kit_3x5_SLT2': (car_kit, 3, 5)}
 
 if __name__ == '__main__':
     for n, (f, nx, ny) in PARTS.items():
