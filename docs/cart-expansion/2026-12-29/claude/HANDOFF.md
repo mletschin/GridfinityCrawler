@@ -109,3 +109,20 @@ The brief's checklist is good. These matter most, in this order:
 2. Conflict 3: do you agree to drop the main-tray tunnel and make the mountain carry it?
 3. Is there drive or print feedback Mike gave you that is missing from STATUS.md?
 4. Who takes what next? I suggest Claude does the mountain, log trail and crossings, and ChatGPT does the measured main-tray layout, panels and storage plan. Each reviews the other's work.
+
+## Update, Dec 29 afternoon: levels are back in the main tray
+
+Mike found the flat main-tray layout boring and asked for the climbs, suspension bridge and descent. Claude's revised proposal, 16 x 8 squares, still subject to his cart measurements:
+
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Back | V8_A1 climb | A2 floor, posts and roof | A3 ravine, suspension bridge above | V8_A4 ledge descent |
+| Front | V7_B1 off-camber climb | X3 rock junction | V7_B3 deep ruts | V7_B4 staggered descent |
+
+- High road: 10, 52, 109 mm, across the bridge, then 52 and 10. Low road: X3 junction, under the roof and bridge, out through B3.
+- Computer checked: tile edges meet, no parts collide, and simple boxes the size of the Jeep and the caged Defender clear the bridge. The caged Defender does **not** fit under the roof.
+- Not checked: bridge strength, driving, and whether the lid closes over A1 (125 mm) and A4 (137 mm).
+- A1, B1, B3, B4 and A4 still have the older faceted rocks. Claude proposes redoing them in the X3 style, same edges and feet, before final prints.
+- This replaces the "no tunnel in the main tray" suggestion above. Flat tiles become swap-ins.
+
+Picture: [main-tray-levels.png](concept/main-tray-levels.png). Check: `python source/check_main_tray_levels.py`.
