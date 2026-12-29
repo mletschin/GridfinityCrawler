@@ -5,7 +5,7 @@ R = Path(__file__).resolve().parents[3]; sys.path.insert(0, str(R / 'source')); 
 S = Path(__file__).resolve().parent.parent / 'STLs'; A = m3.OpType.Add; bad = 0
 def L(n, d=S): t = trimesh.load(d / (n + '.stl')); t.merge_vertices(); assert t.is_watertight, n; m = m3.Manifold(m3.Mesh(t.vertices.astype('f4'), t.faces.astype('u4'))); b = m.bounding_box(); return m.translate((-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -b[2]))
 def say(ok, *a): global bad; bad += not ok; print('PASS' if ok else 'FAIL', *a)
-LOG = L('Big_Log_1x2', R / 'experiments/log-pile/STLs'); N = ['Riser_1x2_Up_21_v2', 'Riser_1x2_Up_42_v2', 'Boulders_1x2', 'Ledge_Step_1x2_W10_E20', 'Tree_Stump_1x2']
+LOG = L('Big_Log_1x2', R / 'experiments/log-pile/STLs'); N = ['Riser_1x2_Up_21_v2', 'Riser_1x2_Up_42_v2', 'Boulders_1x2', 'Ledge_Step_1x2_W10_E20', 'Tree_Stump_1x2', 'Crossed_Logs_1x2']
 def printing(n):
     m = L(n); b = m.bounding_box(); say(len(m.decompose()) == 1, n, 'one solid, watertight', [round(b[k + 3] - b[k], 1) for k in range(3)]); prev = None; new = []; worst = (0, 0)
     for z in np.arange(4.9, b[5], .2):

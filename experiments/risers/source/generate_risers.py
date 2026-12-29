@@ -13,7 +13,7 @@ import generate_x3_boulder as BB
 OUTDIR = Path(__file__).resolve().parent.parent / 'STLs'
 WX, WY = P / 2 - .25, P - .25                       # half outline, 41.5 x 83.5
 RIM, LEDGE, POCKET = 3.6, 10.4, 3.7                 # socket wall above the seat; screw head seat; room round the head and driver
-NAMES = dict(riser21='Riser_1x2_Up_21_v2', riser42='Riser_1x2_Up_42_v2', boulders='Boulders_1x2', ledge='Ledge_Step_1x2_W10_E20', stump='Tree_Stump_1x2', base='Riser_Base_4x4_M3_Nuts')
+NAMES = dict(riser21='Riser_1x2_Up_21_v2', riser42='Riser_1x2_Up_42_v2', boulders='Boulders_1x2', ledge='Ledge_Step_1x2_W10_E20', stump='Tree_Stump_1x2', logs='Crossed_Logs_1x2', base='Riser_Base_4x4_M3_Nuts')
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 OUT2 = rrect(2 * WX, 2 * WY, 3.75)
 
@@ -88,7 +88,7 @@ def riser(H, h, seed):
     return max(m.decompose(), key=lambda q: q.volume())
 
 # --- small obstacles -------------------------------------------------------
-def obstacle(h, rocks, G0, extra=None, seed=7, z1=44., counts=((7, 2.6, 4.2, 5.), (22, 1.5, 2.6, 4.), (34, 1., 1.5, 6.)), high_east=False):
+def obstacle(h, rocks, G0, extra=None, seed=7, z1=44., counts=((7, 2.6, 4.2, 5.), (22, 1.5, 2.6, 4.), (34, 1., 1.5, 6.)), high_east=False, steep_side=1.6):
     x0, X, Y, F = fields(h, z1); Z = Z0 + h * np.arange(F.shape[2])[None, None]; G = G0(X, Y)
     for b in rocks: b.into(F, x0, h)
     if extra is not None: F = np.minimum(F, extra(X, Y, Z))
@@ -101,8 +101,8 @@ def obstacle(h, rocks, G0, extra=None, seed=7, z1=44., counts=((7, 2.6, 4.2, 5.)
             tries += 1; a = r.uniform(lo, hi); x, y = r.uniform(-WX + a + 1.1, WX - a - 1.1), r.uniform(-WY + a + 1.1, WY - a - 1.1); i, j = int((x - x0) / h), int((y - x0) / h); d = gap[i, j]
             if steep[i, j] > .5 or d < -.4 * a or r.random() > np.exp(-max(d, 0) / reach) or any(np.hypot(x - u, y - v) < .85 * (a + b) for u, v, b in placed): continue
             placed.append((x, y, a)); c += 1; small.append(Small(x, y, G[i, j] + a * r.uniform(.4, .95), a, a * r.uniform(.62, .95), a * r.uniform(.55, .85), r.uniform(0, 180), r.uniform(-25, 25), 3000 + len(small), joints=int(r.integers(7, 11)), wear=r.uniform(.1, .19), scars=int(a > 2.9), flakes=0, cracks=0, rough=min(1., a / 5)))
-    lean = lambda e: 1.6 * np.maximum(e - .5, 0)
-    side = np.minimum(np.minimum(lean(WX + X), lean(WY - abs(Y))), lean(WX - X) if not high_east else 99.)[:, :, None]; top = lambda A: np.where(Z > EDGE + .3, np.maximum(A, (Z - EDGE - .15 - side) * .53), A)
+    lean = lambda e: steep_side * np.maximum(e - .5, 0)
+    side = np.minimum(np.minimum(lean(WX + X), lean(WY - abs(Y))), lean(WX - X) if not high_east else 99.)[:, :, None]; top = lambda A: np.where(Z > EDGE + .3, np.maximum(A, (Z - EDGE - .15 - side) / np.hypot(1, steep_side)), A)
     F = top(F); k = .8; F = -k * np.logaddexp(-F / k, -(Z - G[:, :, None]) * .85 / k)
     for b in small: b.into(F, x0, h)
     if high_east: F = np.where(X[:, :, None] > WX - 5, np.maximum(F, (Z - 20.6 - np.maximum(WX - X[:, :, None] - .5, 0) * 1.2) * .6), F)
@@ -133,8 +133,27 @@ def stump(h):
     m = obstacle(h, [], flat, body, seed=13); rings = [M.cylinder(3, w + .33, w + .33, 64) - M.cylinder(3, w - .33, w - .33, 64) for w in (2, 4.2, 6.2, 8.3, 10.2)]
     return m - M.batch_boolean([q.translate((.5, -.3, z)) for q, z in zip(rings, [26.3] * 5)], ADD)
 
+LOGS = [((-3, -2, 14.6), 7.6, 73, 103, 1.5, 3), ((3.5, 1.5, 22.6), 6.6, 74, 76, 13.5, 8)]      # centre, radius, length, heading, climb in degrees, seed. The second lies across the first with one end up
+def log_axes(lg): (c, r, L, head, up, sd) = lg; a, b = np.radians([head, up]); d = np.array([np.cos(a) * np.cos(b), np.sin(a) * np.cos(b), np.sin(b)]); e = np.array([-np.sin(a), np.cos(a), 0]); return np.array(c, float), d, e, np.cross(d, e)
+def crossed(h):
+    """Two crossed logs. One side of the truck climbs high while the other stays low, so it twists."""
+    def body(X, Y, Z):
+        X, Y = X[:, :, None], Y[:, :, None]; t = np.full(np.broadcast_shapes(X.shape, Z.shape), 50.)
+        for lg in LOGS:
+            c, d, e, f = log_axes(lg); r, L, sd = lg[1], lg[2], lg[5]; x, y, z = X - c[0], Y - c[1], Z - c[2]; u = x * d[0] + y * d[1] + z * d[2]; v = x * e[0] + y * e[1]; w = x * f[0] + y * f[1] + z * f[2]
+            R = np.hypot(v, w); th = np.arctan2(w, v); wob = th + .16 * np.sin(u / 11 + sd) + .07 * np.sin(u / 4.3); ridge = np.abs(np.sin(6.5 * wob + .8 * np.sin(u / 8 + 2 * th))) ** .6; rad = r * (1 + .035 * np.sin(2 * th + u / 19 + sd) + .03 * np.sin(u / 9 + sd)) - 1.05 * (1 - ridge) - .25 * np.sin(u / 2.1 + 3 * np.sin(5 * th))
+            for k, (a, b) in enumerate(((1.1, -.22), (2.2, .27))): rad = rad + 1.5 * np.exp(-(((np.angle(np.exp(1j * (th - a))) * r) ** 2 + (u - b * L) ** 2) / 7) ** 1.5)            # knots
+            q = np.maximum(R - rad, (np.abs(u) - L / 2 + .5 * np.maximum(R - r + 1.6, 0)) * .95); t = np.minimum(t, q)
+        return t
+    m = obstacle(h, [], flat, body, seed=17, steep_side=9.); cut = []
+    for lg in LOGS:                                                                                         # growth rings on the sawn ends
+        c, d, e, f = log_axes(lg); T3 = np.column_stack([e, f, d]); T3 = T3 if np.linalg.det(T3) > 0 else np.column_stack([-e, f, d])
+        for s_ in (-1, 1):
+            for w in (.24, .5, .74): o = c + d * s_ * lg[2] / 2; cut.append((M.cylinder(1.2, lg[1] * w + .3, lg[1] * w + .3, 48, True) - M.cylinder(3, lg[1] * w - .3, lg[1] * w - .3, 48, True)).transform(np.column_stack([T3, o])))
+    m = m - M.batch_boolean(cut, ADD).trim_by_plane((0, 0, 1), EDGE + 2); return max(m.decompose(), key=lambda q: q.volume())
+
 def nut_base(): return base(4, 4) - at(nut_trap(), [(x, y) for x in (-P, 0, P) for y in (-P, 0, P)])
-MAKE = dict(riser21=lambda h: riser(21, h, 3), riser42=lambda h: riser(42, h, 5), boulders=boulders, ledge=ledge, stump=stump, base=lambda h: nut_base())
+MAKE = dict(riser21=lambda h: riser(21, h, 3), riser42=lambda h: riser(42, h, 5), boulders=boulders, ledge=ledge, stump=stump, logs=crossed, base=lambda h: nut_base())
 if __name__ == '__main__':
     k = sys.argv[1]; h = float(sys.argv[2]) if len(sys.argv) > 2 else .28; d = Path(sys.argv[3]) if len(sys.argv) > 3 else OUTDIR; m = MAKE[k](h); b = m.bounding_box(); save(m, str(d / (NAMES[k] + '.stl')))
     v, a = m.volume() / 1000, m.surface_area() / 100; s = min(v, a * .1); print(NAMES[k], [round(b[q + 3] - b[q], 1) for q in range(3)], 'cm3', round(v), 'about g', round(1.24 * (s + .13 * (v - s))), 'bodies', len(m.decompose()))
