@@ -6,7 +6,7 @@ Assembled, from the front: 680 x 406 mm, 16 x 9 full cells, 14 mm strips front a
 Run: python generate_cart_bases.py [out folder]"""
 import sys
 from pathlib import Path
-R = Path(__file__).resolve().parents[3]; sys.path.insert(0, str(R / 'source'))
+R = Path(__file__).resolve().parents[4]; sys.path.insert(0, str(R / 'source'))
 from course import M, m3, P, frust, rrect, save, np
 CS = m3.CrossSection; ADD = m3.OpType.Add; TOP, GAP, STRIP, SIDE = 4., .2, 14., 4.
 union = lambda q: M.batch_boolean(list(q), ADD)
