@@ -46,9 +46,23 @@ A ninth row (378 mm) also fits on paper, but the lid struts and lid catches use 
 
 ## Crossing, PROPOSED, arithmetic only
 
-- In the seller's photos the cabinet rim and the tray rim look level. **Not confirmed.** With a 1.5 to 1.75 in lip, the cabinet surface is then about 53 to 60 mm above the main tray floor.
+- The cabinet rim and the tray rim look level in the seller's photos. **Mike confirmed it Dec 29, 8:40 PM: the two edges are essentially level, and the cabinet's top edge is a hook that hangs over the tray wall.** With a 1.5 to 1.75 in lip, the cabinet surface is then about 53 to 60 mm above the main tray floor.
 - So a tile at the 109 mm level in the main tray meets a tile at the 52 mm level on the cabinet (52 + 53 to 60 = 105 to 112), and 109 clears the 98 mm wall by about 11 mm. Both are existing heights.
 - A lid strut lands about halfway back at the cabinet end, so the crossing belongs in the front half.
 - The bracket with holes is at both ends, so expect about 45 to 60 mm between the last main tray tile and the cabinet tiles. A short log deck has to span it.
 - Anything at 109 mm stands above the tray wall, so it lifts out before the lid closes.
 - `Canyon_4x4_WE52` stays unprinted until this layout is agreed.
+
+## Compared with the MakerWorld grid for this cart
+
+[U.S. GENERAL 30 in., 4-Drawer Tech Cart Gridfinity](https://makerworld.com/en/models/3005497-u-s-general-30-in-4-drawer-tech-cart-gridfinity) by Gomer746. The page lists no dimensions. Cell counts were read from its pictures, so the inches are approximate. No files were downloaded or used.
+
+| Place | Tape | MakerWorld grid |
+|---|---|---|
+| Main tray | 30 3/8 x 16 1/4 in | 16 x 9 cells plus thin strips, about 26 3/4 x 16 in |
+| Small drawer | 12 1/8 x about 15 in | 7 x 8 cells, about 12 x 14 in |
+| Wide drawer | 25 3/4 in wide | about 15 x 8 cells, about 25 7/8 x 14 in |
+
+- A commenter measured the wide drawer at 25 3/4 x 14 1/8 in and trimmed the grid by about 1/4 in. So plan on **14 1/8 in (359 mm) of drawer depth**, not 15. Eight cells (336 mm) still fit.
+- **Two lid latch posts** stand in the back row of the main tray, roughly at cells 4-5 and 12-13 from the left. A 16 x 8 course pushed to the front should miss them and leaves about 73 mm behind it.
+- That set has no side cabinet grid and gives no drawer heights.
