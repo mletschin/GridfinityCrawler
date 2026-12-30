@@ -18,6 +18,16 @@ The drawer stack that worked took about 20% longer than the same estimate.
 - The back pieces are turned half way round in the stack.
 - Open: nothing measured at the tray floor yet. The tray is about 413 mm deep at the rim, so expect about 7 mm of play front to back.
 
+## Two full-width drawers
+
+`Wide_Drawer_Stack_A_of_6` and `Wide_Drawer_Stack_B_of_6`, 220.5 x 177.8 x 25 mm, about 5 h 50 min and 178 g each by the slicer. Together they make both drawers. **Computer checked, not printed. Six high is taller than the four that worked.**
+
+- Each drawer is 651 x 355.6 mm, 15 x 8 cells, for 654 x 359 mm of space (359 is from a buyer's comment on the MakerWorld page, not Mike's tape). The original is 660 wide and that buyer had to trim it.
+- One drawer: A pieces with a side strip go front left and back right, B pieces with a side strip front right and back left, plain pieces in the middle.
+- No scrap apart from the round post. Fits the middle of the P1S plate. Too wide for the A1 Mini.
+
+## Source and license
+
 Piece sizes, strips and cutouts follow [U.S. GENERAL 30 in., 4-Drawer Tech Cart Gridfinity](https://makerworld.com/en/models/3005497-u-s-general-30-in-4-drawer-tech-cart-gridfinity) by **Gomer746**, CC BY-SA. The frames are rebuilt with the profile of our drawer bases so they stack, and leave out the original's clip slots. This folder is shared under CC BY-SA too.
 
 `python source/generate_cart_bases.py` rebuilds the files, `python source/check_cart_bases.py` checks them.
