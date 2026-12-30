@@ -34,12 +34,21 @@ Mike says the side cabinet simply lifts off.
 If the main tray has the same bracket at the cabinet end, 16 cells still fit with about 16 mm left.
 A ninth row (378 mm) also fits on paper, but the lid struts and lid catches use some of that space.
 
-## Still needed before the crossing is designed
+## Mike's answers, Dec 29, 8:19 PM
 
-1. Main tray floor to the top of the wall on the cabinet side, straight up
-2. With the cabinet hung on: cabinet top surface to the top of that same wall, up or down
-3. With the cabinet hung on: gap between the tray wall and the cabinet lip
-4. Drawer height that clears when the drawer closes, small and wide
+| What | Mike | Note |
+|---|---|---|
+| Main tray wall height, cabinet end | just under 4 in | about 98 mm. "I think", so not exact |
+| Gap between the tray wall and the hung cabinet | none, only the metal | |
+| Two small drawers | about 3.5 in | about 89 mm |
+| Upper wide drawer | about 3.5 in | about 89 mm |
+| Bottom wide drawer | 4 to 4.5 in deep | about 102 to 114 mm. Not said whether that is clear height with it closed |
 
-The main tray wall is higher than the 52 mm canyon rim. If it really is about 102 mm, the crossing has to leave the canyon at roughly the 109 mm level.
-`Canyon_4x4_WE52` is still not final.
+## Crossing, PROPOSED, arithmetic only
+
+- In the seller's photos the cabinet rim and the tray rim look level. **Not confirmed.** With a 1.5 to 1.75 in lip, the cabinet surface is then about 53 to 60 mm above the main tray floor.
+- So a tile at the 109 mm level in the main tray meets a tile at the 52 mm level on the cabinet (52 + 53 to 60 = 105 to 112), and 109 clears the 98 mm wall by about 11 mm. Both are existing heights.
+- A lid strut lands about halfway back at the cabinet end, so the crossing belongs in the front half.
+- The bracket with holes is at both ends, so expect about 45 to 60 mm between the last main tray tile and the cabinet tiles. A short log deck has to span it.
+- Anything at 109 mm stands above the tray wall, so it lifts out before the lid closes.
+- `Canyon_4x4_WE52` stays unprinted until this layout is agreed.
