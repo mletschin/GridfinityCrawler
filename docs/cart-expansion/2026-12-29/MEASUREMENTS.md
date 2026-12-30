@@ -66,3 +66,9 @@ A ninth row (378 mm) also fits on paper, but the lid struts and lid catches use 
 - A commenter measured the wide drawer at 25 3/4 x 14 1/8 in and trimmed the grid by about 1/4 in. So plan on **14 1/8 in (359 mm) of drawer depth**, not 15. Eight cells (336 mm) still fit.
 - **Two lid latch posts** stand in the back row of the main tray, roughly at cells 4-5 and 12-13 from the left. A 16 x 8 course pushed to the front should miss them and leaves about 73 mm behind it.
 - That set has no side cabinet grid and gives no drawer heights.
+
+## Mike's tape, Dec 30, 4:08 PM
+
+- Side cabinet rim to floor 1.5 in (38 mm). Main tray 3.75 in (95 mm), asked for as rim to the top of the grid.
+- So the cabinet floor sits 57 to 61 mm above the main tray floor, depending on whether the 3.75 in was read from the floor or the grid top.
+- The 109 mm level in the main tray then meets the cabinet's 52 mm level (109 to 113 mm) within 0 to 4 mm, and clears the wall by about 10 mm. **109 mm is kept as the crossing height.**
