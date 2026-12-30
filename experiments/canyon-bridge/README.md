@@ -13,3 +13,11 @@ Each end drops in from above. The shoulders take the pull of the bridge and two 
 The posts leave 90 mm clear, so a truck fits, but the bridge's strength is unknown.
 
 Scripts in `source/`: `generate_log_bridge.py`, `generate_canyon_tile.py`, `generate_click_test.py`, `check_canyon.py`.
+
+## v2 click, Dec 30
+
+Mike printed the v1 click test in PETG: **the hinges work, the click does not.** The v1 test pocket is open on one side, so nothing pressed the tab into its groove, and the 0.95 mm bump was small. Use the `_v2` files; the v1 files are kept.
+
+- The spring tabs now run along the outer edge of the end plate (22 mm long, 2 mm thick, 1.6 mm bump) and push the plate against the shoulders.
+- Print `Click_Test_Both_v2.stl` first (17 g, about 40 min). Computer checked only.
+- `Log_Bridge_One_Piece_v2` and `Canyon_4x4_WE52_v2` belong together; do not mix v1 and v2.

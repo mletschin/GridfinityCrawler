@@ -61,6 +61,7 @@ The Defender 110 body and the magnetic mounts are other people's designs under l
 |---|---|---|
 | `experiments/rock-tiles/STLs/Off_Camber_Turn_4x4_WN10` | Computer checked | Corner with a 19 degree side slope |
 | `experiments/rock-tiles/STLs/Rock_Steps_4x4_ES10_W52` | Computer checked | Uneven ledges, 10 to 52 mm, meets the canyon rim |
+| `experiments/canyon-bridge/STLs/*_v2` | Computer checked | v1 click test printed Dec 30: hinges **physically tested** and work, click failed. v2 has longer spring tabs |
 | `experiments/climb/STLs/Climb_4x4_E52_W109` | Computer checked | 52 to 109 mm. Needs Lightning infill. Peg holes for the crossing deck |
 | `experiments/printed-teeter/STLs/Teeter_Ground_4x4_WE10`, `Teeter_Deck_Print_Top_Down` | Computer checked | No rod. Replaces the V7 teeter in the layout; V7 files kept |
 | `experiments/risers/STLs/` two risers (v2), boulders, ledge step, tree stump, crossed logs, riser base | Computer checked | 1 x 2 pieces that stack. M3 x 10 screws hold the risers |

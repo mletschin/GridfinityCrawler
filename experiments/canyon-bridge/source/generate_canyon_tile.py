@@ -84,8 +84,8 @@ def pocket(gap=.3):
     """Room for one bridge end (east side): drops straight in, shoulders take the pull, two small grooves catch the spring tabs."""
     C = m3.CrossSection; z = RIM - B.PLATE - .25; a = B.HANG
     p = C.square((B.X1 - B.X0 + 2 * gap, 2 * (B.YH + .35))).translate((a + B.X0 - gap, -B.YH - .35)) + C.square((B.X0 + 4, 2 * (B.NECK + .4))).translate((a - 1, -B.NECK - .4))
-    m = p.extrude(40).translate((0, 0, z)); zc = z + .25 + 3.6                                     # bump height
-    for e in (-1, 1): m += M.batch_hull([M.cube((4.6, .02, 5.2), True).translate((a + B.X1 - 1.6, e * (B.YH + .3), zc)), M.cube((4., .02, 1.6), True).translate((a + B.X1 - 1.6, e * (B.YH + B.BUMP + .45), zc))])
+    m = p.extrude(40).translate((0, 0, z)); zc = z + .25 + 3.4                                     # bump height
+    for e in (-1, 1): m += M.batch_hull([M.cube((.02, 7.6, 5.6), True).translate((a + B.X1 - .3, e * (B.AY[1] - 3.4), zc)), M.cube((.02, 6.2, 1.8), True).translate((a + B.X1 + B.BUMP + .35, e * (B.AY[1] - 3.4), zc))])
     # log and swing room at the lip
     return m + M.cube((a - .5 - 30, 2 * B.NECK + 6, 50)).translate((30, -B.NECK - 3, 34.5))
 
@@ -94,6 +94,6 @@ def build(h=VOXEL):
     p = pocket(); top = top - p - p.rotate((0, 0, 180)); m = top + outline.extrude(SLAB_TOP - 4.73).translate((0, 0, 4.73)) + at(foot(), cells(4, 4)); return max(m.decompose(), key=lambda q: q.volume())
 
 if __name__ == '__main__':
-    h = float(sys.argv[1]) if len(sys.argv) > 1 else .35; m = build(h); out = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / 'STLs' / (NAME + '.stl'); save(m, str(out)); b = m.bounding_box()
+    h = float(sys.argv[1]) if len(sys.argv) > 1 else .35; m = build(h); out = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / 'STLs' / (NAME + '_v2.stl'); save(m, str(out)); b = m.bounding_box()
     print(NAME, 'size', [round(b[k + 3] - b[k], 2) for k in range(3)], 'cm3', round(m.volume() / 1000, 1), 'area cm2', round(m.surface_area() / 100), 'triangles', m.num_tri())
     J, K = B.hung(); H = B.assemble(*B.parts(), (J, K)); lift = RIM - B.PLATE; print('bridge against tile, overlap by part', [round((q.translate((0, 0, lift)) ^ m).volume(), 2) for q in H])

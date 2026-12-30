@@ -10,7 +10,7 @@ PIN, GAP, RING, LW = 2.1, .35, 4.4, 4.0          # hinge pin radius, air gap, li
 STA = (25.5, 33.5)                               # links alternate between these two distances from the middle
 HANG = 59.75                                     # end log axis from the tile centre once clipped in
 PLATE, X0, X1, YH, NECK = 8.0, 7.0, 20.0, 61.6, 43.6   # end plate: thickness, inner and outer edge past the end log, half widths
-BUMP, ARM, SLIT = .95, 1.9, 1.7                  # spring tab: bump height, arm thickness, slit
+BUMP, ARM, SLIT, AY = 1.6, 2.0, 1.6, (20., 42.)  # v2 spring tab along the outer edge: bump height, arm thickness, slit, root and tip distance from the middle. It pushes the plate against the shoulders
 PX, PY, PH = 13.2, 50.6, 40.                     # posts
 
 def log(length, r, seed, axis='y'):
@@ -45,10 +45,9 @@ def link():
 def plate(seed):
     """Right hand end plate, end log axis at x 0, printed bed at z -ZC."""
     P = [C.square((X1 - X0, 2 * YH)).translate((X0, -YH)), C.square((X0 + 1, 2 * NECK)).translate((0, -NECK))]; s = C.batch_boolean(P, ADD)
-    ya = YH - ARM
-    s -= C.batch_boolean([C.square((X1 - X0 - 2.4 + 5, SLIT)).translate((X0 + 2.4, y)) for y in (ya - SLIT, -ya)], ADD)                  # slit frees the arm, root at the canyon side
-    m = s.extrude(PLATE).translate((0, 0, -ZC)); z = -ZC + 3.6
-    for e in (-1, 1): m += M.batch_hull([M.cube((2.6, .02, 3.6), True).translate((X1 - 1.6, e * (YH - .3), z)), M.cube((2.0, .02, .7), True).translate((X1 - 1.6, e * (YH + BUMP), z))])
+    s -= C.batch_boolean([C.square((SLIT, AY[1] - AY[0] + 1.6)).translate((X1 - ARM - SLIT, y)) for y in (AY[0], -AY[1] - 1.6)] + [C.square((ARM + 1, 1.6)).translate((X1 - ARM - .5, y)) for y in (AY[1], -AY[1] - 1.6)], ADD)
+    m = s.extrude(PLATE).translate((0, 0, -ZC)); z = -ZC + 3.4
+    for e in (-1, 1): m += M.batch_hull([M.cube((.02, 6.4, 4.4), True).translate((X1 - .3, e * (AY[1] - 3.4), z)), M.cube((.02, 5., .8), True).translate((X1 + BUMP, e * (AY[1] - 3.4), z))])
     g = np.random.default_rng(seed); top = -ZC + PLATE
     m -= M.batch_boolean([M.cylinder(2 * NECK - 2 - g.uniform(0, 9), .6, .6, 4, True).rotate((90, 0, 0)).translate((x, g.uniform(-3, 3), top + .1)) for x in (X0 - 1.2, X0 + 3.2, X0 + 7.6)], ADD)
     m += above(log(2 * NECK, R, seed + 5), -ZC)
@@ -74,6 +73,6 @@ def hung(slack=1., z=ZC):
     return J, [((x[i] + x[i + 1]) / 2, z + (h[i] + h[i + 1]) / 2, w[i]) for i in range(LINKS)]
 if __name__ == '__main__':
     P = parts(); A = assemble(*P, flat()); m = M.batch_boolean(A, ADD); b = m.bounding_box(); n = len(m.decompose())
-    print('size', [round(b[k + 3] - b[k], 1) for k in range(3)], 'loose bodies', n, 'of', len(A), 'solid g', round(m.volume() / 1000 * 1.24), 'min z', round(b[2], 2)); save(m, str(HERE.parent / 'STLs/Log_Bridge_One_Piece.stl'))
+    print('size', [round(b[k + 3] - b[k], 1) for k in range(3)], 'loose bodies', n, 'of', len(A), 'solid g', round(m.volume() / 1000 * 1.24), 'min z', round(b[2], 2)); save(m, str(HERE.parent / 'STLs/Log_Bridge_One_Piece_v2.stl'))
     J, K = hung(); H = assemble(*P, (J, K)); hit = max((H[i] ^ H[j]).volume() for i in range(len(H)) for j in range(i)); print('sag', round(-min(j[1] for j in J) + ZC, 1), 'steepest', round(float(np.degrees(max(abs(k[2]) for k in K))), 1), 'deg, worst overlap hung', round(hit, 2))
     gap = min(A[i].min_gap(A[j], 2.) for i in range(len(A)) for j in range(i)); print('smallest printed gap', round(gap, 3))
