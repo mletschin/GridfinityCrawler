@@ -43,7 +43,7 @@ A part can be approved for looks and still be untested for driving.
 | `organizers/Car_Kit_4x5_SLT2` | Computer checked | Wait for the cabinet compartment size before printing |
 | `organizers/Body_Wheel_Tray_2x5_SCX30` | **Physically tested, being replaced** | Printed Dec 29. Holds the Jeep body, a cell longer than needed, and the wheel rack blocks the buggy body |
 | `organizers/Body_Tray_2x4_SCX30`, `Wheel_Cup_1x1_SCX30`, `Truck_Stand_2x4_SCX30` | Computer checked | Round 2 replacements |
-| `organizers/Drawer_Base_Stack_One_7x8_Drawer` | **Physically tested** for separating | Printed Dec 29 on the A1 Mini, about 2.5 h, 66 g. Mike: it worked for the 4x4 and 4x3. Fit in the cart drawer not tested |
+| `organizers/Drawer_Base_Stack_One_7x8_Drawer` | **Physically tested** for separating | Printed Dec 29 on the A1 Mini, about 2.5 h, 66 g. Mike: it worked for the 4x4 and 4x3. Fits the small drawers (Dec 30) with a gap on two sides, needs tape to stop sliding |
 | `organizers/Truck_Stand_2x5_SCX30`, single drawer bases | Computer checked | |
 | `organizers/Controller_Cradle...`, both `Power_Box...`, `Car_Kit_Wheels...`, `Body_Tray...` | Legacy | Replaced by the car kit and body wheel tray |
 | `accessories/magnet-pads` | Printed | Waiting for magnets, due Dec 30 |
@@ -63,4 +63,4 @@ The Defender 110 body and the magnetic mounts are other people's designs under l
 | `experiments/rock-tiles/STLs/Rock_Steps_4x4_ES10_W52` | Computer checked | Uneven ledges, 10 to 52 mm, meets the canyon rim |
 | `experiments/printed-teeter/STLs/Teeter_Ground_4x4_WE10`, `Teeter_Deck_Print_Top_Down` | Computer checked | No rod. Replaces the V7 teeter in the layout; V7 files kept |
 | `experiments/risers/STLs/` two risers (v2), boulders, ledge step, tree stump, crossed logs, riser base | Computer checked | 1 x 2 pieces that stack. M3 x 10 screws hold the risers |
-| `experiments/cart-bases/makerworld-stacks/` main tray and wide drawer grids | Main tray (`Main_Tray_All_6`) printed Dec 30, all six pieces separated cleanly, fit in the cart not tested yet. Wide drawers: computer checked | Unchanged MakerWorld pieces by Gomer746, CC BY-SA, stacked. `set-aside/` is not used |
+| `experiments/cart-bases/makerworld-stacks/` main tray and wide drawer grids | Main tray (`Main_Tray_All_6`) printed Dec 30, all six pieces separated cleanly. **Physically tested** Dec 30: fits the main tray (16 x 9 squares, posts in the back row). Wide drawers: computer checked | Unchanged MakerWorld pieces by Gomer746, CC BY-SA, stacked. `set-aside/` is not used |
