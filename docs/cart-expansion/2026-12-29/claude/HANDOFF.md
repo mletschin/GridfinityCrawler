@@ -169,3 +169,7 @@ This makes a full loop: log pile, teeter, off-camber turn, hill, ruts, then up t
 Computer checked with `source/check_main_tray_canyon.py`: no collisions, all driven edges match. Nothing new here is printed or driven. The canyon's outer wall still waits for measurements.
 
 **Dec 29, 3:07 PM (Mike):** the 1x2 layered shale filler is too geometric; he wants about three new 1x2 obstacles and a riser with Gridfinity on top and rock sides, so a big log can lead onto a riser with a small challenge, then to a raised section or back down. Claude's version is in [experiments/risers](../../../../experiments/risers/README.md). It fills one 4x4 space and can replace the rock steps. Computer checked only.
+
+## Update, Dec 29 evening: Mike's cart measurements
+
+Readings are in [MEASUREMENTS.md](../MEASUREMENTS.md). Main tray fits 16 x 8 cells, cabinet top 10 x 6, small drawers 7 x 8. The crossing still needs the wall height, step and gap.
