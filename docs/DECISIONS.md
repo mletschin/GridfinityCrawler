@@ -4,6 +4,7 @@ Newest first. One line per decision: date, who decided, what, and what it replac
 
 | Date | Who | Decision |
 |---|---|---|
+| Dec 31 | Mike | The mountain layout is Layout 1, see [LAYOUT_1.md](LAYOUT_1.md). Other parts stay in the drawer to swap in |
 | Dec 29 | Mike | No rock or landscape printed so far is final. Every one is a PETG test print, to be printed again for the finished course |
 | Dec 29 | Mike | Bases can be any color, from whatever filament is on hand. Save grey, black and rock filament for other parts |
 | Dec 29 | Mike | GitHub is the shared source of truth. Both assistants record meaningful decisions and changes here |
