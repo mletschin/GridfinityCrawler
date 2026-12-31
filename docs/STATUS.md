@@ -63,6 +63,7 @@ The Defender 110 body and the magnetic mounts are other people's designs under l
 | `experiments/rock-tiles/STLs/Rock_Steps_4x4_EN10_W52` | Computer checked | Mirror of the tile below, used in Layout 1 |
 | `experiments/rock-tiles/STLs/Rock_Steps_4x4_ES10_W52` | Computer checked | Uneven ledges, 10 to 52 mm, meets the canyon rim |
 | `experiments/canyon-bridge/STLs/*_v2` | Computer checked | v1 click test printed Dec 30: hinges **physically tested** and work, click failed. v2 has longer spring tabs. **v2 click test printed Dec 30 in PETG, clicks (physically tested).** Full bridge not printed or driven |
+| `experiments/log-parking/STLs/` deck, brackets, rim gauge | Proposed, computer checked | Truck display shelf that hooks on the cart rim; rim width needed |
 | `experiments/summit/STLs/` four quarters | Computer checked | Side box turn-around at 109 mm, sockets for three 1x2 pieces |
 | `experiments/climb/STLs/Climb_4x4_E52_W109` | Computer checked | 52 to 109 mm. Needs Lightning infill. Peg holes for the crossing deck. **Middle strip printed and driven Dec 31, "easy" (physically tested)** |
 | `experiments/printed-teeter/STLs/Teeter_Ground_4x4_WE10`, `Teeter_Deck_Print_Top_Down` | Computer checked | No rod. Replaces the V7 teeter in the layout; V7 files kept |
