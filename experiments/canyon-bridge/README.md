@@ -19,5 +19,5 @@ Scripts in `source/`: `generate_log_bridge.py`, `generate_canyon_tile.py`, `gene
 Mike printed the v1 click test in PETG: **the hinges work, the click does not.** The v1 test pocket is open on one side, so nothing pressed the tab into its groove, and the 0.95 mm bump was small. Use the `_v2` files; the v1 files are kept.
 
 - The spring tabs now run along the outer edge of the end plate (22 mm long, 2 mm thick, 1.6 mm bump) and push the plate against the shoulders.
-- Print `Click_Test_Both_v2.stl` first (17 g, about 40 min). Computer checked only.
+- Print `Click_Test_Both_v2.stl` first (17 g, about 40 min). **Mike printed it Dec 30 in PETG: it clicks.** Not tested in wood filament or under a truck.
 - `Log_Bridge_One_Piece_v2` and `Canyon_4x4_WE52_v2` belong together; do not mix v1 and v2.
