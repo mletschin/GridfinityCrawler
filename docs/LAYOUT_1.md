@@ -14,5 +14,6 @@ Route: back row left to right, turn at the log pile, up the rock steps, over the
 - The mountain tunnel is not in this public repo.
 - `experiments/rock-tiles/STLs/Rock_Steps_4x4_EN10_W52.stl` is the mirrored rock steps this layout needs. The original stays.
 - The tunnel is a cave here: its front end faces the tray wall.
-- Not designed: log crossing, 6x6 summit for the side box, 1x2 flats. The side box climb is a second `Climb_4x4_E52_W109` for now.
+- Side box: a second climb, then the [summit](../experiments/summit/README.md), computer checked.
+- Not designed: log crossing, 1x2 flats. The side box climb is a second `Climb_4x4_E52_W109` for now.
 - Computer checked: edges line up, no overlaps. **Physically tested:** the climb's middle strip only, driven by the SCX30 chassis Dec 31, "easy". Lid clearance is not measured.
