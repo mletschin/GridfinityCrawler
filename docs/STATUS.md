@@ -60,7 +60,8 @@ The Defender 110 body and the magnetic mounts are other people's designs under l
 | Part | State | Notes |
 |---|---|---|
 | `experiments/rock-tiles/STLs/Off_Camber_Turn_4x4_WN10` | Computer checked | Corner with a 19 degree side slope |
-| `experiments/rock-tiles/STLs/Rock_Steps_4x4_EN10_W52_v2` (and `ES10_W52_v2`) | Computer checked | Full-width top, matches the climb and canyon; used in Layout 1 |
+| `experiments/rock-tiles/STLs/Rock_Steps_4x4_EN10_W52_v2` (and `ES10_W52_v2`) | Computer checked | Full-width top, flat sides; replaced by v3 |
+| `experiments/rock-tiles/STLs/Rock_Steps_4x4_EN10_W52_v3` (and `ES10_W52_v3`) | Computer checked | Boulder sides, narrower bottom, full-width top; used in Layout 1 |
 | `experiments/rock-tiles/STLs/Rock_Steps_4x4_EN10_W52` | Computer checked | Replaced by v2: top too narrow for the climb |
 | `experiments/rock-tiles/STLs/Rock_Steps_4x4_ES10_W52` | Computer checked | Uneven ledges, 10 to 52 mm, meets the canyon rim |
 | `experiments/canyon-bridge/STLs/*_v2` | Computer checked | v1 click test printed Dec 30: hinges **physically tested** and work, click failed. v2 has longer spring tabs. **v2 click test printed Dec 30 in PETG, clicks (physically tested).** Full bridge not printed or driven |

@@ -9,4 +9,6 @@ Print without supports. Source: `source/generate_rock_tiles.py turn|steps`. Chec
 
 `STLs/Rock_Steps_4x4_EN10_W52.stl` is `Rock_Steps_4x4_ES10_W52` mirrored front to back (`mesh.mirror((0, 1, 0))`), for Layout 1.
 
-`Rock_Steps_4x4_ES10_W52_v2.stl` and its mirror `Rock_Steps_4x4_EN10_W52_v2.stl` (use this one in Layout 1): same climb, but the 52 mm top is about 156 mm wide at the west edge, like the climb and canyon tiles. The first version was only about 117 mm wide there. Built with `steps2`. Feet and heights are unchanged. Computer checked, not printed.
+`Rock_Steps_4x4_ES10_W52_v2.stl` and its mirror `Rock_Steps_4x4_EN10_W52_v2.stl`: same climb, but the 52 mm top is about 156 mm wide at the west edge, like the climb and canyon tiles. The first version was only about 117 mm wide there. Built with `steps2`. Replaced by v3.
+
+`Rock_Steps_4x4_ES10_W52_v3.stl` and its mirror `Rock_Steps_4x4_EN10_W52_v3.stl` (use this one in Layout 1): both sides are boulder walls like the climb tile, and the climb is about 120 mm wide at the bottom, widening to the full tile at the top, so it looks finished with nothing beside it. Source: `source/generate_rock_steps_v3.py`. Feet and edge heights are unchanged. Computer checked, not printed.
