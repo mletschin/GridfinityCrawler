@@ -8,3 +8,5 @@ State: computer checked only. Not printed or driven. Same feet, 42 mm grid and b
 Print without supports. Source: `source/generate_rock_tiles.py turn|steps`. Checks: `../x1-window-tile/source/check_x3_tile.py` (its edge check expects 10 mm everywhere, so it flags the 52 mm west edge of the steps on purpose) and `../../source/check_main_tray_canyon.py`.
 
 `STLs/Rock_Steps_4x4_EN10_W52.stl` is `Rock_Steps_4x4_ES10_W52` mirrored front to back (`mesh.mirror((0, 1, 0))`), for Layout 1.
+
+`Rock_Steps_4x4_ES10_W52_v2.stl` and its mirror `Rock_Steps_4x4_EN10_W52_v2.stl` (use this one in Layout 1): same climb, but the 52 mm top is about 156 mm wide at the west edge, like the climb and canyon tiles. The first version was only about 117 mm wide there. Built with `steps2`. Feet and heights are unchanged. Computer checked, not printed.

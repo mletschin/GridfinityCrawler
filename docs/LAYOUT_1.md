@@ -12,7 +12,7 @@ Main tray, seen from the front, left to right:
 Route: back row left to right, turn at the log pile, up the rock steps, over the bridge, up the climb, over the tunnel, across the logs to the side box.
 
 - The mountain tunnel is not in this public repo.
-- `experiments/rock-tiles/STLs/Rock_Steps_4x4_EN10_W52.stl` is the mirrored rock steps this layout needs. The original stays.
+- `experiments/rock-tiles/STLs/Rock_Steps_4x4_EN10_W52_v2.stl` is the mirrored rock steps this layout needs. Its top is as wide as the climb and the canyon rim; v1 was narrower and stays for reference.
 - The tunnel is a cave here: its front end faces the tray wall.
 - Side box: a second climb, then the [summit](../experiments/summit/README.md), computer checked.
 - Not designed: log crossing, 1x2 flats. The side box climb is a second `Climb_4x4_E52_W109` for now.
