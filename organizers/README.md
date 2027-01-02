@@ -9,6 +9,7 @@ Mike printed the 3 x 5 car kit and the 2 x 5 body wheel tray. The controller did
 | File | Size | What changed |
 |---|---|---|
 | `Car_Kit_4x5_SLT2` | 167.5 x 209.5 x 24 mm | One cell wider, about 4 mm clear all round the traced controller. Adds a small tool bin. P1S only |
+| `Car_Kit_4x5_SLT2_A1Mini_Top_4x3`, `..._Bottom_4x2` | 167.5 x 125.7 and 167.5 x 83.7 mm | The same kit cut in two for an A1 Mini (`generate_car_kit_split.py`). The halves butt together on the grid; glue optional. Computer checked |
 | `Body_Tray_2x4_SCX30` | 83.5 x 167.5 x 14 mm | One cell shorter. Only a 30 x 20 mm block in the middle, so narrow cabs fit |
 | `Wheel_Cup_1x1_SCX30` | 41.5 x 41.5 x 46 mm | Four spare wheels stacked flat, tyres up to 38 mm, one cup per body |
 | `Truck_Stand_2x4_SCX30` | 83.5 x 167.5 x 12 mm | One cell shorter, so a 7 x 8 area takes two kits and two stands or trays exactly |
