@@ -4,6 +4,14 @@ A modular 1/30 scale RC crawler course for the Axial SCX30. Every tile drops ont
 
 ![The full course](preview.png)
 
+## Start here
+
+- [Status of every part](docs/STATUS.md): proposed, computer checked, printed, tested or approved
+- [Decision log](docs/DECISIONS.md)
+- [Cart expansion brief](docs/cart-expansion/2026-12-29/README.md), with [Claude's handoff](docs/cart-expansion/2026-12-29/claude/HANDOFF.md) and [mountain concept](docs/cart-expansion/2026-12-29/claude/MOUNTAIN_CONCEPT.md)
+
+Where an older page disagrees with the status page, the status page wins.
+
 ## Design standards
 
 Read [the shared design rules](docs/DESIGN_RULES.md) before revising terrain or interface geometry. New [scenic filler prototypes](addons/fillers/) are optional compatible add-ons, pending physical fit tests.
@@ -21,6 +29,9 @@ Read [the shared design rules](docs/DESIGN_RULES.md) before revising terrain or 
 | `tested/` | The V5 right-turn tile, printed and driven. |
 | `addons/` | Extra tiles that fit the same grid: Boulder Hill, Log Crossing, Rock Garden, Ledge Steps, Trail. |
 | `base/` | The frames that hold everything, and the base plan. |
+| `organizers/` | Drawer storage for trucks, bodies, controllers and batteries. |
+| `accessories/` | Magnet pads for bodies. |
+| `experiments/` | X1, X2 and X3 rock and mounting tests. X3 is the approved rock look. |
 | `source/` | Scripts behind V8, the add-ons, the frames and the picture. Some hold hard-coded paths, so edit those before running. |
 
 ## Status
@@ -28,7 +39,7 @@ Read [the shared design rules](docs/DESIGN_RULES.md) before revising terrain or 
 | Part | State |
 |---|---|
 | V5 right turn | Printed and driven |
-| Everything else | Checked on the computer only |
+| Everything else | See [docs/STATUS.md](docs/STATUS.md) |
 
 The roof and bridge have not been load tested.
 
